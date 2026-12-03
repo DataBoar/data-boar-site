@@ -14,3 +14,6 @@ Texto novo do site não pode parecer escrito por LLM: passar por escrever-com-vo
 Ordem do operador na #152 (03/dez/2026): texto de abertura (lede, subtítulo, CTA, JSON-LD) não pode dar a entender que o produto é só scanner de LGPD ou só de PII; dizer dados pessoais e sensíveis, outras referências e padrões próprios por configuração, sem esconder o inventário LGPD.
 **Why:** por ser um projeto PT-BR, o leitor já presume "só LGPD"; simplificar não pode deixar a mensagem errada, ambígua ou limitada.
 **How to apply:** páginas e artigos cujo assunto é a LGPD ficam como estão; títulos e metas aprovados também. Na home, medir a altura do hero antes e depois.
+
+Operador na #152 (03/dez/2026): a frase pública do roadmap diz só "já rodando na nossa demonstração" ("already running in our demo"), sem citar conta e sem rótulo sobre os dados da demo.
+**How to apply:** não reintroduzir a menção à conta nem acrescentar rótulo em páginas, JSON-LD ou corpo de PR.
