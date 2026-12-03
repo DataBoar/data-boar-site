@@ -28,7 +28,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "inLanguage": "en",
-  "dateModified": "2026-11-22",
+  "dateModified": "2026-12-03",
   "mainEntity": [
     {
       "@type": "Question",
@@ -100,6 +100,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No. The entry wedge in Brazil is the LGPD (CPF, sensitive data, etc.), but DataBoar is not only for that. The same engine helps discover tax and financial patterns (CNPJ, bank details, etc.) and produce technical evidence aligned with other frameworks — always inventory and triage, not a legal opinion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it only for the LGPD? Is it only for PII?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It ships with patterns for LGPD, GDPR, CCPA, and GLBA, and there are sample configurations for other references. PII is not the limit either: if your organization needs to find another kind of pattern, you can add it in the configuration. In the LGPD inventory, DataBoar does the technical part, showing in which file, spreadsheet, or database the data appears. The record (ROPA), with purpose, legal basis, and owners, remains the organization’s job. It does not give legal advice."
       }
     },
     {
@@ -299,6 +307,9 @@
     <h3>Is it only for LGPD, or also tax data / other frameworks?</h3>
     <p><strong>No.</strong> Brazil’s entry wedge is LGPD (CPF, sensitive data, and so on), but DataBoar is <strong>not only</strong> for that. The same engine helps discover <strong>tax and financial patterns</strong> (CNPJ, bank details, etc.) and produce <strong>technical evidence</strong> aligned with other frameworks — always inventory and triage, <strong>not</strong> legal advice.</p>
 
+    <h3>Is it only for the LGPD? Is it only for PII?</h3>
+    <p>No. It ships with patterns for LGPD, GDPR, CCPA, and GLBA, and there are sample configurations for other references. PII is not the limit either: if your organization needs to find another kind of pattern, you can add it in the configuration. In the LGPD inventory, DataBoar does the technical part, showing in which file, spreadsheet, or database the data appears. The record (ROPA), with purpose, legal basis, and owners, remains the organization’s job. It does not give legal advice.</p>
+
     <h2 id="next-step">Next step</h2>
     <ol>
       <li>Read the walkthrough: <a href="windows.html"><strong>Data Boar on Windows — no Docker</strong></a></li>
@@ -315,7 +326,7 @@
 </div>
 
 <!-- page-updated:begin -->
-<div class="wrap page-updated">Last updated <time datetime="2026-11-22">November 22, 2026</time></div>
+<div class="wrap page-updated">Last updated <time datetime="2026-12-03">December 3, 2026</time></div>
 <!-- page-updated:end -->
 </main>
 
