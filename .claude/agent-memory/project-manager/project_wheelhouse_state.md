@@ -4,12 +4,11 @@ description: Estado do site/índice de wheels (simple/), entregáveis 2, 4, 5 (b
 metadata:
   type: project
 ---
-**Rodada em andamento (03/dez/2026):** PR #150 mesclada pelo operador (`6aa5528`, 15:14 UTC), #148 fechada, site conferido no ar. A menção à autoria do mascote é informação pública (nos blogs do autor e do app), o operador disse que não há problema: não apontar de novo.
+**Rodada 4 encerrada (03/dez/2026), US$ 9,83:** PR #150 mesclada pelo operador (`6aa5528`), #148 fechada, site conferido no ar. A menção à autoria do mascote é informação pública (blogs do autor e do app): o operador disse que não há problema, não apontar de novo.
 Próximos passos:
-- #151 [8.2]: levantar o escopo (texto no corpo, pt/EN, só o que a doc do produto prova), mostrar ao operador antes da PR (PM; branch local `docs/151-escopo-corpo`).
-- Plano: marcar 8.1 e levar plano/memória na PR da #151 (PM).
-- Custo da rodada: registrar (PM; issue de registro #103 está fechada, conferir onde).
-- Compactação automática do PM não está configurada nesta máquina: avisar o operador.
+- #151 [8.2]: escopo proposto ao operador no chat, **aguardando o ok** (nada escrito). Proposta, só texto no corpo pt/EN, home intocada: `solucao.html` (categorias sensíveis além do PII óbvio; alvos: bancos, arquivos, APIs, compartilhamentos, Power BI, Dataverse, compactados com extra para alguns formatos), `opensource.html` (um motor ajustado por configuração), `faq.html` (pergunta "é só LGPD/PII?": LGPD, GDPR, CCPA, GLBA e outras), `verticais.html` (detecção de dados de menores). Fonte: README do data-boar; dev confirma na doc técnica. Sem roadmap (nuvem, M365, multi-instância), sem 1.9, sem "risk ops".
+- Este plano/custos/memória estão no branch `docs/151-escopo-corpo` (sem PR): vão na PR única da #151.
+- O operador pode ligar a compactação automática do PM (README do framework).
 
 Estado em 2026-12-03 (entregável 8):
 

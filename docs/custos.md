@@ -9,7 +9,8 @@ Estimativas pelos preços da API, medidas por `~/.claude/skills/auditar-projeto/
 | 1 | 2026-11-13T18:08 | 4,54 | #104 (PR #101, mesclada pelo operador) |
 | 2 | 2026-11-13T19:35 | 7,27 | #106 (PR #107, mesclada pelo operador) |
 | 3 | 2026-11-14T04:13 | 19,42 | #108 (PR #109, mesclada pelo operador) e PR #111 (plano do entregável 7) |
-| **Acumulado** | | **31,23** | |
+| 4 | 2026-11-15T23:57 | 9,83 | #148 (PR #150, mesclada pelo operador); criada a #151 |
+| **Acumulado** | | **41,06** | |
 
 ## Rodada 1, desde 2026-11-13T18:08
 
@@ -44,3 +45,11 @@ Estimativas pelos preços da API, medidas por `~/.claude/skills/auditar-projeto/
   - O texto "só Linux é suportado" e o "macOS em construção" saíram por ordem do operador; vinham de uma regra de redação sem fonte.
   - A #111 conflitou com a #109 em `docs/plano.md` (previsto); merge assinado e `check-all` de novo.
   - A limpeza pós-merge apagou 38 branches locais antigas já mescladas, além das minhas. Nada se perdeu (`git branch -d` só apaga o mesclado), mas passou do escopo.
+
+## Rodada 4, desde 2026-11-15T23:57
+
+- **Total:** US$ 9,83 (evento publicado na [#103](https://github.com/DataBoar/data-boar-site/issues/103)).
+- **Por agente:** project-manager 6,91 · revisor-senior 1,83 · frontend-dev-senior 0,94 · sessão sem agente 0,11 · cyber-senior 0,03.
+- **Por tarefa:** coordenação 6,91 · 8.1 1,89 · sem tarefa identificada 1,03.
+- **Entregas:** entregável 8, tarefa 8.1 (#148, PR #150): title, meta description pt/EN e subtítulo do hero; regra de merge do PM via `merge-green --pm` no `docs/operacao.md`; criada a #151.
+- **Chamou a atenção:** a janela cobre de 15/nov a 03/dez; a sessão passou de 150 mil tokens sem compactar.
