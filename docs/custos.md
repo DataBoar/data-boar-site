@@ -53,3 +53,10 @@ Estimativas pelos preços da API, medidas por `~/.claude/skills/auditar-projeto/
 - **Por tarefa:** coordenação 6,91 · 8.1 1,89 · sem tarefa identificada 1,03.
 - **Entregas:** entregável 8, tarefa 8.1 (#148, PR #150): title, meta description pt/EN e subtítulo do hero; regra de merge do PM via `merge-green --pm` no `docs/operacao.md`; criada a #151.
 - **Chamou a atenção:** a janela cobre de 15/nov a 03/dez; a sessão passou de 150 mil tokens sem compactar.
+
+## Rodada 5, desde 2026-12-03T15:44
+
+- Total estimado: US$ 17,50 desde 2026-12-03T15:44 UTC.
+- Por agente: project-manager 7,11 · revisor-senior 4,82 · frontend-dev-senior 3,98 · general-purpose 1,34 · sessão sem agente 0,15 · cyber-senior 0,09.
+- Por tarefa: 8.2 8,90 · coordenação 7,11 · sem tarefa identificada 1,50.
+- **Entregas:** tarefa 8.2 (#151, PR #152): correções e conferências; a PR não foi mesclada, aguarda decisão do operador sobre um alerta de segurança.

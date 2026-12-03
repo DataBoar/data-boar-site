@@ -36,3 +36,9 @@ Estado em 2026-11-15 (fim da rodada 3):
 ## Rodada 5 em andamento (início 2026-12-03T15:44)
 - PR #152 @ff80ae5: segurança fechou (2 LOW). Próximo: pré-checagem -> revisor-senior (sonnet, texto fixo); se corrigir, LOW na mesma rodada do dev.
 - Depois: merge pelo operador, conferir site, #151, custo da rodada 5.
+
+## Rodada 5 encerrada (03/dez)
+- PR #152 @ce1ef0b: PARADA. Alerta de segurança em rascunho (rótulo advisory-aberto) só o operador decide. Revisor ainda não conferiu o ce1ef0b.
+- Rascunho de revisão PENDING 6175825387 (triagem) a enviar depois da decisão, senão o revisor não publica review.
+- Pendente: texto "It does LGPD inventory" (operador); tarefa de color-contrast; slogan EN confirmado pelo operador.
+- Commit local sem push (para não mudar o head).
