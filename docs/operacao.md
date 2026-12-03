@@ -1,13 +1,13 @@
 # Operação — data-boar-site
 
-Modo: supervisionado
+Modo: autonomo
 Duelo: não
 Dev externo: não
 Pausa: não
 
 ## Regras vigentes
 
-- **Só o operador mescla** (`gh pr merge <n> --merge`, nunca squash). Agentes abrem a PR e entregam o veredito.
+- **Merge (ordem do operador, 03/dez/2026):** no modo autônomo o PM pode mesclar, somente com `merge-green --pm data-boar-site#<n>` (uma PR por chamada, merge commit), quando o veredito do revisor cobrir o head atual e o wrapper aprovar todas as condições dele. Nunca squash, nunca `--auto`, nunca `gh pr merge` direto, nunca `--admin`. Se o wrapper recusar, ou no modo supervisionado, quem mescla é o operador. Agentes abrem a PR e entregam o veredito.
 - **Mostrar o escopo antes de abrir a PR**; uma PR epic por tema, com `Closes #N` só quando a PR realmente fecha a issue.
 - **Commits assinados (SSH)**, sem `Co-Authored-By` nem trailer de sessão de ferramenta; PR-only para o `main`; `scripts/check-all.sh` verde antes de abrir PR (doutrina em `AGENTS.md` e `docs/adr/ADR-0001`).
 - **Honestidade comercial**: evidência, não conclusão jurídica; nenhuma capacidade ou plataforma afirmada sem evidência pública; o site é público (sem nomes de satélites privados, parceiros, clientes, preços ou planos comerciais). **Exceção por ordem do operador (14/nov/2026): os bestiais Sage Remora, Faithful Ferret, Stealthy Stoat e Keen Platypus podem ser nomeados, só com o que a documentação dos repos prova, sem link para os repos (privados), sem detalhe interno, sem nome de parceiro e sem texto jurídico; o que é simulado ou de demonstração vem rotulado.**
