@@ -5,4 +5,5 @@ Palavras do operador, relatadas pela sessão auditora no chat: "mais uma vez, NA
 
 - A conta OneDrive usada na demonstração é uma conta real.
 - Os dados nela são todos sintéticos; não há dados pessoais verdadeiros.
-- Texto público que cite essa demonstração deve dizer as duas coisas.
+- A conta foi criada para a demonstração. Não é questão de dado pessoal e não se reabre como tal.
+- Correção (mesmo dia, relatada pela sessão auditora): ordem do operador de 17/nov é não rotular a conta nem os dados da demo como "sintético" em tela, alvo ou relatório; a página pública não usa esse rótulo.

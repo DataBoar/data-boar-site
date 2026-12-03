@@ -9,4 +9,4 @@ Operador (03/dez/2026, relatado no chat): "NAO SAO DADOS PESSOAIS VERDADEIROS, �
 
 **Why:** a segurança abriu alerta na PR #152 por a frase citar "conta pessoal real" sem dizer que os dados são sintéticos; o operador já havia repetido isso.
 
-**How to apply:** não tratar a demonstração como exposição de dado pessoal real; texto público que a cite diz "conta real, só com dados sintéticos". Fechar ou descartar o alerta é ato do operador. A frase nova é proposta da sessão auditora, ainda sem escolha do operador.
+**How to apply:** conta de verdade, criada para a demo, conteúdo todo sintético: nunca reabrir como dado pessoal. Mas NÃO rotular a conta ou os dados como "sintético" em tela, alvo, relatório nem na página (ordem do operador de 17/nov, relatada pela sessão auditora). Fechar ou descartar o alerta é ato do operador; texto novo e destino do alerta ainda sem escolha dele.
