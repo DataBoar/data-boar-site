@@ -7,3 +7,7 @@ Palavras do operador, relatadas pela sessão auditora no chat: "mais uma vez, NA
 - Os dados nela são todos sintéticos; não há dados pessoais verdadeiros.
 - A conta foi criada para a demonstração. Não é questão de dado pessoal e não se reabre como tal.
 - Correção (mesmo dia, relatada pela sessão auditora): ordem do operador de 17/nov é não rotular a conta nem os dados da demo como "sintético" em tela, alvo ou relatório; a página pública não usa esse rótulo.
+
+## 2026-12-03: origem dos dados da demonstração (pelo operador, no chat)
+
+Os dados da demonstração vêm da pasta pública `tests/data` do `DataBoar/data-boar`, usada para validar o produto. São sintéticos e já publicados em outros lugares. Não está aberto a discussão.
