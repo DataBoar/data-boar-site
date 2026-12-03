@@ -306,7 +306,7 @@
             "name": "Is it only for the LGPD? Is it only for PII?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. It ships with patterns for LGPD, GDPR, CCPA, and GLBA, and there are sample configurations for other references. PII is not the limit either: if your organization needs to find another kind of pattern, you can add it in the configuration. In the LGPD inventory, DataBoar does the technical part, showing in which file, spreadsheet, or database the data appears. The record (ROPA), with purpose, legal basis, and owners, remains the organization’s job. It does not give legal advice."
+              "text": "No. It ships with patterns for LGPD, GDPR, CCPA, and GLBA, and there are sample configurations for other references. PII is not the limit either: if your organization needs to find another kind of pattern, you can add it in the configuration. In the LGPD inventory, DataBoar does the technical part, showing in which file, spreadsheet, or database the data appears. The record (ROPA), with purpose, legal basis, and owners, remains the organization’s job, and so does the legal reading of the result."
             }
           },
           {
