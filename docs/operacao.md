@@ -1,6 +1,6 @@
 # Operação — data-boar-site
 
-Modo: supervisionado
+Modo: autônomo (ordem do operador, 03/dez/2026)
 Duelo: não
 Dev externo: não
 Pausa: não
