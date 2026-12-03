@@ -140,6 +140,7 @@
     <div class="section-head center" style="margin:40px auto 0;max-width:760px">
       <p>Uma planilha de RH ou um cadastro de pacientes costuma guardar mais do que CPF, CNPJ, e-mail e telefone. O DataBoar também aponta indícios de categorias sensíveis, como saúde, religião, opinião política e biometria, usando ML (DL, se você quiser) sobre uma lista de termos que já vem no motor e que você amplia na sua configuração. Há um <a href="https://github.com/DataBoar/data-boar/blob/main/docs/sensitivity_terms_sensitive_categories.example.yaml" rel="noopener noreferrer" target="_blank">arquivo de exemplo</a> no repositório público. O que aparece é indício, não parecer jurídico, e pede conferência humana. Já o CNPJ alfanumérico é uma opção que você liga, e por ora ela olha só o formato: o dígito verificador fica de fora.</p>
       <p style="margin-top:1rem">A varredura alcança bancos de dados e sistemas de arquivos, além de APIs, compartilhamentos de rede, Power BI e Dataverse. Os conectores corporativos (Power BI, Dataverse, SharePoint, WebDAV e SMB/NFS) são do plano Pro quando a licença está em modo enforced. Com a leitura de compactados ligada, ela entra também em zip, tar e gz. Para 7z, instale o extra.</p>
+      <p style="margin-top:1rem">No roadmap imediato, ainda em demo/beta, fora da release v1.8.0 e sem data: leitura em modo delegado de uma pasta do OneDrive pelo Microsoft Graph, e variantes da família PostgreSQL em validação.</p>
     </div>
   </div>
 </section>
@@ -317,6 +318,7 @@
     <div class="section-head center" style="margin:40px auto 0;max-width:760px">
       <p>An HR spreadsheet or a patient register often holds more than CPF, CNPJ, email, and phone. DataBoar also flags signs of sensitive categories such as health, religion, political opinion, and biometrics, using ML (DL if you want it) over a list of terms that ships with the engine and that you extend in your configuration. There is an <a href="https://github.com/DataBoar/data-boar/blob/main/docs/sensitivity_terms_sensitive_categories.example.yaml" rel="noopener noreferrer" target="_blank">example file</a> in the public repository. Whatever shows up is a sign, not legal advice, and needs a person to verify it. The alphanumeric CNPJ, in turn, is an option you switch on, and for now it looks at the format only: check digits are left out.</p>
       <p style="margin-top:1rem">The scan reaches databases and file systems, as well as APIs, network shares, Power BI, and Dataverse. The corporate connectors (Power BI, Dataverse, SharePoint, WebDAV, and SMB/NFS) are on the Pro plan when licensing runs in enforced mode. With compressed-file scanning on, it also reads inside zip, tar, and gz. For 7z, install the extra.</p>
+      <p style="margin-top:1rem">On the immediate roadmap, still in demo/beta, outside the v1.8.0 release, and with no date: delegated-mode reading of a OneDrive folder through Microsoft Graph, and PostgreSQL-family variants under validation.</p>
     </div>
   </div>
 </section>
