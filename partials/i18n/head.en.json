@@ -195,7 +195,7 @@
         "@context": "https://schema.org",
         "@type": "HowTo",
         "name": "How to find where your company’s personal data is without being in IT",
-        "description": "Validate the local demo, point at a working folder, and read the Excel report of findings — technical discovery for the LGPD.",
+        "description": "Validate the local demo, point at a working folder, and read the Excel report of findings: technical discovery for the LGPD and, by configuration, other frameworks and patterns.",
         "step": [
           {
             "@type": "HowToStep",
@@ -383,7 +383,7 @@
         "name": "Data Boar",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Windows, Linux, macOS",
-        "description": "Local-first, open-core scanner for deterministic discovery of personal and sensitive data (LGPD/GDPR/CCPA). Findings and evidence stay in the customer environment.",
+        "description": "Local-first, open-core scanner for deterministic discovery of personal and sensitive data and custom patterns, with LGPD, GDPR, CCPA and other references by configuration. Findings and evidence stay in the customer environment.",
         "url": "https://databoar.com.br/",
         "offers": {
           "@type": "Offer",
