@@ -6,7 +6,10 @@ metadata:
 ---
 **Rodada 4 encerrada (03/dez/2026), US$ 9,83:** PR #150 mesclada pelo operador (`6aa5528`), #148 fechada, site conferido no ar. A menção à autoria do mascote é informação pública (blogs do autor e do app): o operador disse que não há problema, não apontar de novo.
 Próximos passos:
-- #151 [8.2]: PR #152 em `70bf85e`, revisor `corrigir` (B2 nome de plano no site: decisão do operador; B3 texto de dado de menor; S1, S7, S8). Segurança do head não rodou (cano ocupado, 2 tentativas): só com ordem do operador. Resíduo do B1 em commits antigos: decisão no merge. Operador: Graph delegado roda de verdade na demonstração; perguntado se cita Supabase/S3/Azure no roadmap. Memória do revisor no branch local `memoria/revisor-pr152`, sem push.
+- #151 [8.2]: PR #152 em `ff80ae5` (`CHECK_ALL_EXIT=0`), com o lede da home e o rodapé aprovados pelo operador (pt e EN confirmados). Revisor ainda não conferiu esse head. Segurança: último resultado `sem-achados` em `51fd13e`; conferir no PR o veredito do head. Próximo: prechecagem, revisor (conferência, sonnet), merge por `merge-green --pm` ou operador.
+- Em aberto com o operador: citar Supabase/S3/Azure no roadmap; demonstração com achados acessíveis sem login (confirmar se é intencional); texto interno antigo em commits da PR (decisão no merge).
+- Rodada 5 aberta desde 2026-12-03T15:44; parcial US$ 13,49; evento `custo` e linha no `docs/custos.md` só no fechamento.
+- Regras aprendidas: copy se varre em lede, CTA, rodapé e JSON-LD; não escrever no clone enquanto a segurança roda.
 - Há uma pendência de estilo de texto aguardando confirmação do operador, tratada fora deste repositório.
 - Este plano/custos/memória estão no branch `docs/151-escopo-corpo` (sem PR): vão na PR única da #151.
 - O operador pode ligar a compactação automática do PM (README do framework).
