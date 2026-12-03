@@ -6,7 +6,7 @@ metadata:
 ---
 **Rodada 4 encerrada (03/dez/2026), US$ 9,83:** PR #150 mesclada pelo operador (`6aa5528`), #148 fechada, site conferido no ar. A menção à autoria do mascote é informação pública (blogs do autor e do app): o operador disse que não há problema, não apontar de novo.
 Próximos passos:
-- #151 [8.2]: PR #152, revisão `corrigir` em `a725ffb`; correções com o frontend-dev (haiku). Operador (03/dez): manter a publicação do Pages como está (não reabrir); atualizar o texto de Power BI/Dataverse conforme a edição no produto. Depois: prechecagem, cyber, revisor (conferência, sonnet).
+- #151 [8.2]: PR #152, correções e menção de roadmap (ordem do operador) feitas. Depois: prechecagem, cyber, revisor (conferência, sonnet), merge. #153 [8.3] adiada até release.
 - Há uma pendência de estilo de texto aguardando confirmação do operador, tratada fora deste repositório.
 - Este plano/custos/memória estão no branch `docs/151-escopo-corpo` (sem PR): vão na PR única da #151.
 - O operador pode ligar a compactação automática do PM (README do framework).

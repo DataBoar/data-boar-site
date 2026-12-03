@@ -89,3 +89,4 @@ Ordem do operador (15/nov): escopo por categoria, **sem citar marca**; vale o `.
 | --- | --- | --- | --- |
 | 8.1 | Copy da #148: `<title>`, meta description e subtítulo do hero em `index.html` (pt e painel EN) e `head.en.json`; `/en/` regenerado | frontend-dev | Concluído (PR #150) |
 | 8.2 | [#151](https://github.com/DataBoar/data-boar-site/issues/151): abrangência além de LGPD/PII como texto no corpo das páginas (SEO), sem mudar design | frontend-dev | Em andamento (escopo aprovado em 03/dez, no chat) |
+| 8.3 | [#153](https://github.com/DataBoar/data-boar-site/issues/153): divulgar como recurso o Microsoft Graph e a família PostgreSQL quando saírem em release (adiada) | frontend-dev | Aguarda release do produto |
