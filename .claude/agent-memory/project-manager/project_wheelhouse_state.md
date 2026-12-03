@@ -4,6 +4,12 @@ description: Estado do site/índice de wheels (simple/), entregáveis 2, 4, 5 (b
 metadata:
   type: project
 ---
+**Rodada em andamento (03/dez/2026):** PR #150 mesclada pelo operador (`6aa5528`, 15:14 UTC), #148 fechada, site conferido no ar. A menção à autoria do mascote é informação pública (nos blogs do autor e do app), o operador disse que não há problema: não apontar de novo.
+Próximos passos:
+- #151 [8.2]: levantar o escopo (texto no corpo, pt/EN, só o que a doc do produto prova), mostrar ao operador antes da PR (PM; branch local `docs/151-escopo-corpo`).
+- Plano: marcar 8.1 e levar plano/memória na PR da #151 (PM).
+- Custo da rodada: registrar (PM; issue de registro #103 está fechada, conferir onde).
+- Compactação automática do PM não está configurada nesta máquina: avisar o operador.
 
 Estado em 2026-12-03 (entregável 8):
 
