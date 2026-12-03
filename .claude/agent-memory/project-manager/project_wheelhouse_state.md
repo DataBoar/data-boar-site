@@ -45,3 +45,11 @@ Estado em 2026-11-15 (fim da rodada 3):
 
 ## Demonstração pública (03/dez)
 Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencional; não reapontar. 8.4 (#154): link vai como commit local no branch da #152, sem push até a frase da #152 ser escolhida.
+
+## Rodada 6 encerrada (03/dez)
+
+- PR #152 no head `32eb3f5` (origin); commit de memória do fechamento fica local no branch, sem push, para não mudar o SHA revisado.
+- Segurança no SHA: `achados`; novos advisories em rascunho e rótulo `advisory-aberto`. Só o operador decide. O operador já tinha fechado o anterior (GHSA-2q83-945r-w2qx) com justificativa.
+- Próximos passos: operador decide os advisories e tira o rótulo; conferir review PENDING; pré-checagem; revisor (conferência, sonnet, texto fixo; já houve 3 rodadas, `corrigir` = perguntar); merge pelo operador (`merge-green data-boar-site#152`); fecha #151 e #154.
+- Depois: #155 (8.5, autoria) na próxima PR, com a linha no plano; licença e AUTHORS pendentes do operador.
+- Pendente avisar: compactação automática do PM não configurada.

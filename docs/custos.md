@@ -60,3 +60,10 @@ Estimativas pelos preços da API, medidas por `~/.claude/skills/auditar-projeto/
 - Por agente: project-manager 7,11 · revisor-senior 4,82 · frontend-dev-senior 3,98 · general-purpose 1,34 · sessão sem agente 0,15 · cyber-senior 0,09.
 - Por tarefa: 8.2 8,90 · coordenação 7,11 · sem tarefa identificada 1,50.
 - **Entregas:** tarefa 8.2 (#151, PR #152): correções e conferências; a PR não foi mesclada, aguarda decisão do operador sobre um alerta de segurança.
+
+## Rodada 6, desde 2026-12-03T18:19:52
+
+- Total estimado: US$ 3,74 (evento na #103).
+- Por agente: project-manager 2,59 · frontend-dev-senior 0,97 · sessão sem agente 0,15 · cyber-senior 0,03.
+- Por tarefa: coordenação 2,59 · 8.2 0,53 · 8.4 0,47 · sem tarefa identificada 0,15.
+- **Entregas:** frase B e link da demonstração no PR #152 (SHA `32eb3f5`); tarefa 8.5 criada (#155). Não mesclada: aguarda decisão do operador sobre alertas de segurança.
