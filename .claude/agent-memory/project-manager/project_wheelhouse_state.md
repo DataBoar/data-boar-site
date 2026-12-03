@@ -5,12 +5,12 @@ metadata:
   type: project
 ---
 
-Estado em 2026-12-03 (#148, entregável 8):
+Estado em 2026-12-03 (entregável 8):
 
-- Copy pronta no branch local `feat/148-positioning-copy`, **sem push e sem PR**: falta o operador aprovar o antes/depois do hero. Subtítulo curto (uma linha no desktop, duas no celular).
-- **Restrição permanente do operador: não mudar o design, principalmente o hero; o mascote FICA** (criado pela esposa dele).
-- Modo **autonomo** (linha exata sem acento, exigida pelo `merge-green --pm`); a PR da #148 toca `docs/operacao.md`, então o operador a mescla.
-- Retrato do clone sujo de antes guardado em `wip/pre-148-dirty-tree-2026-12-03` (local; parte do texto parece regressão); 2 stashes intocados.
+- #148 (title, meta e uma linha de subtítulo) na PR #150. Continuação: #151 (abrangência além de LGPD/PII como texto no corpo das páginas, para SEO).
+- **Restrição permanente do operador: não mudar o design, principalmente o hero; o mascote FICA.**
+- **Intenção do posicionamento:** o produto não é só um scanner de LGPD nem apenas de PII, sem esconder que também faz inventário LGPD. Título e meta não precisam caber tudo; há várias páginas.
+- Não encurtar texto que o operador propôs sem ele pedir.
 
 Estado em 2026-11-15 (fim da rodada 3):
 

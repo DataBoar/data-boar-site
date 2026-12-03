@@ -13,7 +13,7 @@ Site público https://databoar.com.br (GitHub Pages): site comercial, `images/` 
 | 5 | Bestiais no site (Sage Remora, Faithful Ferret, Stealthy Stoat, Keen Platypus): o que faz hoje × o que vem, pt/en, só o que a doc dos repos prova | [#106](https://github.com/DataBoar/data-boar-site/issues/106), PR única | Concluído (PR #107 mesclada em 14/nov); falta só a 5.5 |
 | 6 | Site bilíngue de verdade: corpo EN nas 3 páginas, `/en/` gerado, hreflang e AI-SEO básico | [#108](https://github.com/DataBoar/data-boar-site/issues/108), PR épica única (junto com o fechamento da rodada 2) | Concluído (PR #109 mesclada pelo operador em 15/nov, 22:57 UTC); leitura do EN da `menores` não confirmada ao PM |
 | 7 | Página de comparação por categoria (scanner local × mapeamento declarativo × DPO-as-a-Service × planilha ANPD), pt/en, sem citar marca | [#110](https://github.com/DataBoar/data-boar-site/issues/110), PR própria | Plano mesclado (PR #111, 15/nov); execução (7.1 em diante) só depois da demo de 18/nov |
-| 8 | Posicionamento: title, meta description (pt/EN) e subtítulo do hero (raiz forense, compliance como configuração) | [#148](https://github.com/DataBoar/data-boar-site/issues/148), PR única | Em andamento |
+| 8 | Posicionamento: title, meta description (pt/EN) e subtítulo do hero (raiz forense, compliance como configuração) | [#148](https://github.com/DataBoar/data-boar-site/issues/148), PR #150; continuação em [#151](https://github.com/DataBoar/data-boar-site/issues/151) | Em andamento (8.2) |
 
 ## Tarefas do entregável 2
 
@@ -87,4 +87,5 @@ Ordem do operador (15/nov): escopo por categoria, **sem citar marca**; vale o `.
 
 | ID | Tarefa | Dono | Status |
 | --- | --- | --- | --- |
-| 8.1 | Copy da #148: `<title>`, meta description e subtítulo do hero em `index.html` (pt e painel EN), `head.en.json`, `build-en.py`; `check-all` 0 no SHA exato; escopo mostrado ao operador antes da PR | frontend-dev | Em andamento |
+| 8.1 | Copy da #148: `<title>`, meta description e subtítulo do hero em `index.html` (pt e painel EN) e `head.en.json`; `/en/` regenerado | frontend-dev | Concluído (PR #150) |
+| 8.2 | [#151](https://github.com/DataBoar/data-boar-site/issues/151): abrangência além de LGPD/PII como texto no corpo das páginas (SEO), sem mudar design | frontend-dev | Pendente |
