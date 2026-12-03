@@ -366,7 +366,7 @@
     "description": "DataBoar’s taxonomy (Data Sniffing, Deep Boring, Safe-Hold, Audit Trail) and the frameworks we help evidence: LGPD, GDPR, CCPA, HIPAA, PIPL, and CMMC/CUI."
   },
   "index.html": {
-    "title": "DataBoar — Personal-data inventory and risk (LGPD, GDPR)",
+    "title": "DataBoar — Forensic personal-data inventory and discovery (LGPD, GDPR)",
     "description": "Forensic-grade open-source PII scanner, local-first. LGPD, GDPR and CCPA by configuration: everything one YAML away. Evidence, not legal opinion.",
     "jsonld": [
       {
