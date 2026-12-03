@@ -6,7 +6,7 @@ metadata:
 ---
 **Rodada 4 encerrada (03/dez/2026), US$ 9,83:** PR #150 mesclada pelo operador (`6aa5528`), #148 fechada, site conferido no ar. A menção à autoria do mascote é informação pública (blogs do autor e do app): o operador disse que não há problema, não apontar de novo.
 Próximos passos:
-- #151 [8.2]: escopo proposto ao operador no chat, **aguardando o ok** (nada escrito). Proposta, só texto no corpo pt/EN, home intocada: `solucao.html` (categorias sensíveis além do PII óbvio; alvos: bancos, arquivos, APIs, compartilhamentos, Power BI, Dataverse, compactados com extra para alguns formatos), `opensource.html` (um motor ajustado por configuração), `faq.html` (pergunta "é só LGPD/PII?": LGPD, GDPR, CCPA, GLBA e outras), `verticais.html` (detecção de dados de menores). Fonte: README do data-boar; dev confirma na doc técnica. Sem roadmap (nuvem, M365, multi-instância), sem 1.9, sem "risk ops".
+- #151 [8.2]: escopo APROVADO pelo operador (03/dez, no chat) e liberado ao frontend-dev (escopo no comentário `pronta-para-dev` da #151), branch `docs/151-escopo-corpo`. Depois da PR: prechecagem, cyber, revisor (sonnet); merge por `merge-green --pm` se aceitar, senão operador.
 - Este plano/custos/memória estão no branch `docs/151-escopo-corpo` (sem PR): vão na PR única da #151.
 - O operador pode ligar a compactação automática do PM (README do framework).
 
