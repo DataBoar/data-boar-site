@@ -1,0 +1,2 @@
+- [Voz do texto do site](feedback_texto_site_voz.md) — texto novo sem cara de LLM; ressalvas ficam
+- [Conferir a doc do produto](reference_conferir_doc_produto.md) — CNPJ alfanumérico opcional; conectores com faixa de licença
