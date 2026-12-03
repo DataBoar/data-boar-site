@@ -42,3 +42,6 @@ Estado em 2026-11-15 (fim da rodada 3):
 - Rascunho de revisão PENDING 6175825387 (triagem) a enviar depois da decisão, senão o revisor não publica review.
 - Pendente: texto "It does LGPD inventory" (operador); tarefa de color-contrast; slogan EN confirmado pelo operador.
 - Commit local sem push (para não mudar o head).
+
+## Demonstração pública (03/dez)
+Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencional; não reapontar. 8.4 (#154): link vai como commit local no branch da #152, sem push até a frase da #152 ser escolhida.

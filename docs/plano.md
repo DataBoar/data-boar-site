@@ -90,7 +90,7 @@ Ordem do operador (15/nov): escopo por categoria, **sem citar marca**; vale o `.
 | 8.1 | Copy da #148: `<title>`, meta description e subtítulo do hero em `index.html` (pt e painel EN) e `head.en.json`; `/en/` regenerado | frontend-dev | Concluído (PR #150) |
 | 8.2 | [#151](https://github.com/DataBoar/data-boar-site/issues/151): abrangência além de LGPD/PII como texto no corpo das páginas (SEO), sem mudar design (inclui home e rodapé, só texto) | frontend-dev | Em andamento (PR #152; home e rodapé aprovados em 03/dez) |
 | 8.3 | [#153](https://github.com/DataBoar/data-boar-site/issues/153): divulgar como recurso o Microsoft Graph e a família PostgreSQL quando saírem em release (adiada) | frontend-dev | Aguarda release do produto |
-| 8.4 | [#154](https://github.com/DataBoar/data-boar-site/issues/154): link no site (pt-BR e EN) para a página de apresentação | frontend-dev | Aguarda o operador (lugar do link e ambiente) |
+| 8.4 | [#154](https://github.com/DataBoar/data-boar-site/issues/154): link no site (pt-BR e EN) para a página de apresentação | frontend-dev | Em implementação (commit local); demonstração é pública sem login por decisão do operador |
 
 ## Fato registrado em 03/dez (8.2)
 
