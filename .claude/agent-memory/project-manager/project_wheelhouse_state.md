@@ -32,3 +32,7 @@ Estado em 2026-11-15 (fim da rodada 3):
 - Decisões pendentes do operador estão em `docs/operacao.md` ("SaaS nosso", regra do Cursor).
 - Sessão nova: ler o `docs/operacao.md` e o plano do `origin/main`. O modo vale pelo `docs/operacao.md`.
 - Rodadas: 1 = US$ 4,54, 2 = US$ 7,27, 3 = US$ 19,42 (acumulado 31,23; ver `docs/custos.md`; eventos na issue #103). A **rodada 4 começa em 2026-11-15T23:57:50 UTC** (evento `custo` da rodada 3 na #103).
+
+## Rodada 5 em andamento (início 2026-12-03T15:44)
+- PR #152 @ff80ae5: segurança fechou (2 LOW). Próximo: pré-checagem -> revisor-senior (sonnet, texto fixo); se corrigir, LOW na mesma rodada do dev.
+- Depois: merge pelo operador, conferir site, #151, custo da rodada 5.
