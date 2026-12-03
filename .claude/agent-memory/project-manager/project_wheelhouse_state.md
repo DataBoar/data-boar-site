@@ -6,7 +6,7 @@ metadata:
 ---
 **Rodada 4 encerrada (03/dez/2026), US$ 9,83:** PR #150 mesclada pelo operador (`6aa5528`), #148 fechada, site conferido no ar. A menção à autoria do mascote é informação pública (blogs do autor e do app): o operador disse que não há problema, não apontar de novo.
 Próximos passos:
-- #151 [8.2]: PR #152, correções e menção de roadmap (ordem do operador) feitas. Depois: prechecagem, cyber, revisor (conferência, sonnet), merge. #153 [8.3] adiada até release.
+- #151 [8.2]: PR #152 em `70bf85e`, revisor `corrigir` (B2 nome de plano no site: decisão do operador; B3 texto de dado de menor; S1, S7, S8). Segurança do head não rodou (cano ocupado, 2 tentativas): só com ordem do operador. Resíduo do B1 em commits antigos: decisão no merge. Operador: Graph delegado roda de verdade na demonstração; perguntado se cita Supabase/S3/Azure no roadmap. Memória do revisor no branch local `memoria/revisor-pr152`, sem push.
 - Há uma pendência de estilo de texto aguardando confirmação do operador, tratada fora deste repositório.
 - Este plano/custos/memória estão no branch `docs/151-escopo-corpo` (sem PR): vão na PR única da #151.
 - O operador pode ligar a compactação automática do PM (README do framework).
