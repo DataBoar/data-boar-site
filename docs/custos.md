@@ -48,7 +48,7 @@ Estimativas pelos preços da API, medidas por `~/.claude/skills/auditar-projeto/
 
 ## Rodada 4, desde 2026-11-15T23:57
 
-- **Total:** US$ 9,83 (evento publicado na [#103](https://github.com/DataBoar/data-boar-site/issues/103)).
+- **Total:** US$ 9,83 (evento publicado na [#103](https://github.com/DataBoar/data-boar-site/issues/103)). A soma por agente dá US$ 9,82; a diferença de US$ 0,01 é arredondamento dos valores por agente, e o total publicado não muda.
 - **Por agente:** project-manager 6,91 · revisor-senior 1,83 · frontend-dev-senior 0,94 · sessão sem agente 0,11 · cyber-senior 0,03.
 - **Por tarefa:** coordenação 6,91 · 8.1 1,89 · sem tarefa identificada 1,03.
 - **Entregas:** entregável 8, tarefa 8.1 (#148, PR #150): title, meta description pt/EN e subtítulo do hero; regra de merge do PM via `merge-green --pm` no `docs/operacao.md`; criada a #151.
