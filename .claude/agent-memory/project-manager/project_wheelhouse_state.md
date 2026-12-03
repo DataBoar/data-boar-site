@@ -5,6 +5,13 @@ metadata:
   type: project
 ---
 
+Estado em 2026-12-03 (#148, entregável 8):
+
+- Copy pronta no branch local `feat/148-positioning-copy`, **sem push e sem PR**: falta o operador aprovar o antes/depois do hero. Subtítulo curto (uma linha no desktop, duas no celular).
+- **Restrição permanente do operador: não mudar o design, principalmente o hero; o mascote FICA** (criado pela esposa dele).
+- Modo **autonomo** (linha exata sem acento, exigida pelo `merge-green --pm`); a PR da #148 toca `docs/operacao.md`, então o operador a mescla.
+- Retrato do clone sujo de antes guardado em `wip/pre-148-dirty-tree-2026-12-03` (local; parte do texto parece regressão); 2 stashes intocados.
+
 Estado em 2026-11-15 (fim da rodada 3):
 
 - **Entregável 4 (#104, PR #101) concluído e mesclado** (b783d65). `simple/` no ar com 46 projetos e 120 links: x86-64-v1 (29/jul), Haiku, FreeBSD, NetBSD, OpenBSD. Release `wheelhouse-haiku-2026-11-04` é a canônica; a `haiko` (typo) foi removida em 13/nov depois de conferir o índice no ar (47 páginas iguais ao repo, 120 links 200, 23 hashes do Haiku OK).
@@ -14,5 +21,5 @@ Estado em 2026-11-15 (fim da rodada 3):
 - **Haiku fica no passo manual** (download, renomear `.` de volta para `~`, `sha256sum -c`, `pip install --no-index --find-links`). **Why:** o GitHub troca `~` por `.` no nome do asset e o pip não acha a tag; o operador decidiu em 13/nov não hospedar ~71 MB no Pages. **How to apply:** não propor hospedar no Pages de novo sem pedido.
 - **Pendente:** 4.7 illumos (nenhum wheel guardado, refazer a célula); entregável 2 = refresh do x86-64-v1 para os pins do 1.8.0 (data-boar#2218), em PR própria, só regenerar o `simple/` depois do upload do operador (2.4); entregável 3 = regra de leitura de thread no AGENTS.md (#95); scikit-learn cp314t musllinux sem wheel upstream.
 - Decisões pendentes do operador estão em `docs/operacao.md` ("SaaS nosso", regra do Cursor).
-- Sessão nova: ler o `docs/operacao.md` e o plano do `origin/main`. Modo: **supervisionado** (só o operador mescla, `--merge`).
+- Sessão nova: ler o `docs/operacao.md` e o plano do `origin/main`. O modo vale pelo `docs/operacao.md`.
 - Rodadas: 1 = US$ 4,54, 2 = US$ 7,27, 3 = US$ 19,42 (acumulado 31,23; ver `docs/custos.md`; eventos na issue #103). A **rodada 4 começa em 2026-11-15T23:57:50 UTC** (evento `custo` da rodada 3 na #103).
