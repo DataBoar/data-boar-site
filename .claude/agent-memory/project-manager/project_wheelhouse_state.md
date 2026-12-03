@@ -53,3 +53,11 @@ Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencio
 - Próximos passos: operador decide os advisories e tira o rótulo; conferir review PENDING; pré-checagem; revisor (conferência, sonnet, texto fixo; já houve 3 rodadas, `corrigir` = perguntar); merge pelo operador (`merge-green data-boar-site#152`); fecha #151 e #154.
 - Depois: #155 (8.5, autoria) na próxima PR, com a linha no plano; licença e AUTHORS pendentes do operador.
 - Pendente avisar: compactação automática do PM não configurada.
+
+## Pausa por limite de uso (03/dez, rodada 7)
+
+- Operador mandou pausar (limite de 5h). Só retoma com "continue". Nenhum subagente rodando.
+- PR #152, head `32eb3f5` no origin: advisories fechados pelo operador pela interface, com comentários; rótulo `advisory-aberto` removido; pré-checagem "pronto para o revisor".
+- Falta: apagar o review PENDING 6176810216 (operador, ou com "apaga" dele); revisor (conferência, sonnet, texto fixo); merge do operador (`merge-green data-boar-site#152`); fecha #151 e #154; conferir site no ar e o link da demonstração; clone ao main.
+- Commits locais sem push no branch `docs/151-escopo-corpo` (memória, custos, origem dos dados): sobem no próximo push; não empurrar antes do merge sem aceitar nova revisão de segurança.
+- Depois: #155 (8.5 autoria) com linha no plano; violações de color-contrast ainda sem tarefa.
