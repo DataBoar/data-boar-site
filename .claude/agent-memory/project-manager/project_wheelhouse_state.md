@@ -7,7 +7,7 @@ metadata:
 **Rodada 4 encerrada (03/dez/2026), US$ 9,83:** PR #150 mesclada pelo operador (`6aa5528`), #148 fechada, site conferido no ar. A menção à autoria do mascote é informação pública (blogs do autor e do app): o operador disse que não há problema, não apontar de novo.
 Próximos passos:
 - #151 [8.2]: PR #152 aberta (passada de voz feita, `ffcb1c5`), `CHECK_ALL_EXIT=0`. Rodada 5 em andamento desde 2026-12-03T15:44. Próximo: prechecagem, cyber, revisor (PM).
-- Perfil de voz RASCUNHO no vault (`databoar-commercial/social_drafts/editorial/VOICE_PROFILE_fabio.pt_BR.md`): operador precisa confirmar Supere-se como base, quais posts de 2026 são sem agente e quais capítulos do TCC (4 autores) são dele.
+- Há uma pendência de estilo de texto aguardando confirmação do operador, tratada fora deste repositório.
 - Este plano/custos/memória estão no branch `docs/151-escopo-corpo` (sem PR): vão na PR única da #151.
 - O operador pode ligar a compactação automática do PM (README do framework).
 
