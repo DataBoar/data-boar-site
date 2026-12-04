@@ -19,4 +19,4 @@ Os dados da demonstração vêm da pasta pública `tests/data` do `DataBoar/data
 - Alinhamento das skills dos agentes (#149): pode ser feito agora, se for seguro.
 - Contraste de cor: o operador pede os pontos concretos; pode decidir um a um.
 - SaaS próprio: descrever como em construção.
-- P6, pelo usuário, no chat (03/dez/2026): nome, logos e mascote são para ficar como marca (TM) e copyright dele; incluir o mascote no BSD-3 no data-boar foi engano.
+- P6, pelo usuário, no chat (03/dez/2026): não renuncia à marca nem ao copyright do nome, logos e mascote.

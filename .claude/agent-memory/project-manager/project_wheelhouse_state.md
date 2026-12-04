@@ -83,3 +83,5 @@ Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencio
 - 8.5: LICENSING.md do data-boar permite exceção por caminho com aviso próprio (modelo pro/LICENSE) e tem cláusula de não retroatividade; usar o mesmo modelo para images/ aqui e api/static/mascot/ lá.
 - 8.5/marca: data-boar tem docs/COPYRIGHT_AND_TRADEMARK.md (copyright automático; marca registrada exige INPI/USPTO/EUIPO; ele também afirma mascote em BSD-3) e TERMS_OF_USE.md (nada sobre marca). Ler documentos inteiros antes de aconselhar.
 - 8.5/marca: LICENSING_OPEN_CORE_AND_COMMERCIAL.md lido inteiro (rascunho de política): BSD não renuncia marca/trade dress de nome e mascote (linha 21); recomenda registro e TRADEMARK.md. A divergência a corrigir é o copyright da arte concedido em BSD (NOTICE, MASCOT, COPYRIGHT_AND_TRADEMARK).
+- Rodada 8, contexto 530k: próximo passo = issue de marca no data-boar (ordem do operador), comentar #155, fechar rodada (custo) e pedir /clear. #152 segue no sim do operador.
+- Issue de alinhamento aberta no data-boar: https://github.com/DataBoar/data-boar/issues/2457. #155 comentada.
