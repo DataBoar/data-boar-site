@@ -2,7 +2,7 @@
 
 Modo: autonomo
 Duelo: não
-Dev externo: não
+Dev externo: opencode, em toda tarefa de implementação (ordem do operador, 03/dez/2026, no chat: "use o opencode como dev ext se precisar implementar algo")
 Pausa: não
 
 ## Regras vigentes
