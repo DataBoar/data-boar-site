@@ -94,7 +94,7 @@ Ordem do operador (15/nov): escopo por categoria, **sem citar marca**; vale o `.
 | 8.5 | [#155](https://github.com/DataBoar/data-boar-site/issues/155): autoria no site (AUTHORS, CITATION.cff, Author) e licença seguindo a do data-boar (P1; ponto do mascote em aberto, P6); só o operador em AUTHORS | frontend-dev | Próxima PR, depois da #152 |
 | 8.6 | [#149](https://github.com/DataBoar/data-boar-site/issues/149): alinhar .agents/skills e criar operar-site | frontend-dev | Liberada pelo operador ("se achar safe"), P3 |
 | 8.7 | [#156](https://github.com/DataBoar/data-boar-site/issues/156): SaaS próprio descrito como em construção em opensource.html (P5) | frontend-dev | Próxima PR, depois da #152 |
-| 8.8 | [#](https://github.com/DataBoar/data-boar-site/issues/): medir o contraste de cor e levar a lista concreta ao operador (P4); sem mudança no site | qa | Em andamento |
+| 8.8 | [#157](https://github.com/DataBoar/data-boar-site/issues/157): medir o contraste de cor e levar a lista concreta ao operador (P4); sem mudança no site | qa | Em andamento |
 
 ## Fato registrado em 03/dez (8.2)
 
