@@ -61,3 +61,9 @@ Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencio
 - Falta: apagar o review PENDING 6176810216 (operador, ou com "apaga" dele); revisor (conferência, sonnet, texto fixo); merge do operador (`merge-green data-boar-site#152`); fecha #151 e #154; conferir site no ar e o link da demonstração; clone ao main.
 - Commits locais sem push no branch `docs/151-escopo-corpo` (memória, custos, origem dos dados): sobem no próximo push; não empurrar antes do merge sem aceitar nova revisão de segurança.
 - Depois: #155 (8.5 autoria) com linha no plano; violações de color-contrast ainda sem tarefa.
+
+## Rodada 7 em andamento (retomada em 03/dez com "continue")
+
+- 7.x / #151 e #154, PR #152 @32eb3f5 (com o PM): apagar o review PENDING 6176810216 é do operador (ou com "apaga"); pré-checagem; revisor-senior (sonnet, texto fixo de conferência); `corrigir` volta ao operador (já houve 3 rodadas); merge (operador ou `merge-green --pm data-boar-site#152`); conferir #151, #154, site no ar e link da demonstração; clone ao main.
+- Depois: #155 (8.5 autoria) com linha no plano; criar tarefa de color-contrast.
+- Commits locais no branch `docs/151-escopo-corpo` sem push (main é PR-only): não empurrar antes do merge.
