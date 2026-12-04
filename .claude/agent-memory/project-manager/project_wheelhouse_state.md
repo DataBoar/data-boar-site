@@ -79,3 +79,4 @@ Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencio
 - P4: medir color-contrast (páginas e seletores) e levar a lista ao operador; não há lista concreta registrada.
 - Antes do merge da #152 ainda faltam: sim na #154 (endereço, lugar, prontidão), "It does LGPD inventory", textos antigos nos commits.
 - P6 respondida no chat: nome, logos e mascote reservados (8.5). Correção do NOTICE e docs/MASCOT.md é no data-boar, fora deste repo (auditor: só issue, com ok do operador).
+- 8.5: o MASCOT.md do data-boar diz que a fonte canônica da arte atual é este repo (images/), com cópias idênticas em api/static/mascot/ sob BSD-3. A reserva de marca/copyright precisa cobrir images/ aqui e o MASCOT.md/NOTICE lá.
