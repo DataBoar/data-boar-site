@@ -86,3 +86,10 @@ Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencio
 - Rodada 8, contexto 530k: próximo passo = issue de marca no data-boar (ordem do operador), comentar #155, fechar rodada (custo) e pedir /clear. #152 segue no sim do operador.
 - Issue de alinhamento aberta no data-boar: https://github.com/DataBoar/data-boar/issues/2457. #155 comentada.
 - Rodada 8 encerrada (US$ 2,41). Próximo "continue": sim do operador na #154 (endereço, lugar, prontidão), "It does LGPD inventory", textos antigos nos commits; P4 medir contraste; PDF respondido sem commit.
+
+## Rodada 9 em andamento (início 2026-12-04T01:35 UTC)
+- Contexto: a sessão já abre perto de 136 mil tokens.
+- #152 @32eb3f5 (revisor: ressalvas): não fazer push dos commits locais agora; subir uma vez, junto com as correções que dependem do operador.
+- P4: criar tarefa 8.8 e issue; medir contraste (qa-senior) e levar a lista ao operador.
+- 8.4 já implementada (#152); designs de 8.5/8.6 esperam a #152 (um agente por branch, main só por PR); 8.7 é trilha rápida.
+
