@@ -95,3 +95,7 @@ Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencio
 
 - 8.9 (#158): FAQ "com senha: não" está errado; evidência e texto proposto na issue; DOCX não usa senha no código v1.8.0. Aguarda o operador (texto; entrar na #152; issue no data-boar).
 - Rodada 9 encerrada. #157 medida (11 regras reprovam; 4 no hero, que o operador manda preservar; linha 9 é defeito de CSS em agende-demonstracao): operador decide ponto a ponto (P4). Pendentes: texto da #158, se entra na #152, issue no data-boar (DOCX/PPTX), sim da #154, "It does LGPD inventory", histórico de commits, PDF respondido. Compactação do PM não configurada.
+
+## Rodada 10 em andamento (início 2026-12-04T01:55)
+- Operador aprovou o texto da #158 e mandou juntar na #152. frontend-dev implementa; depois cyber (SHA novo) e revisor (conferência).
+- DOCX/PPTX com senha: sem issue aberta no data-boar (#828 fechada); o operador cobra o PM de lá, não criar issue.
