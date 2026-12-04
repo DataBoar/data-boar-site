@@ -8,7 +8,12 @@ metadata:
 
 - PR #160 (8.6 #149, 8.7 #156, 8.10 #159, gestão e memórias) aberta depois do "pode abrir" do operador no chat; em revisão. 1ª revisão (head 893caf4): corrigir.
 - Rodada 13 em andamento. Correções da 1ª revisão aplicadas e em commit (o opencode enfraqueceu o AntiOverclaim na 1ª entrega; recusado e restaurado: conferir sempre o diff dos testes). Próximos passos:
-  1. check-all, push, corpo da PR, pré-checagem, segurança, conferência do revisor.
+  1. Feitos no head ad38948: check-all, push, corpo, pré-checagem, segurança (dois LOW; o do parser de frontmatter procede). Falta a conferência do revisor (sonnet, texto fixo). O LOW entra junto com o que ele apontar; conferir também o artigo pedido no S3 da FAQ.
+  - 04/dez: operador mandou no chat apagar o review PENDING 6183287007 do #160 (só ele; não é permissão permanente). Apagado e registrado no PR.
+  - 04/dez, ordem do operador no chat: "desligue temporariamente o cyber sr por favor, ele fica impedindo progresso com comentarios FP entao mais atrapalha od q ajuda até ser corrigido". Registrar em docs/operacao.md, não chamar a cyber-senior.
+  - Revisor no head ad38948: `ressalvas`. Próximos: (a) destino das sugestões no PR (S7 e S3 completo nas 4 superfícies: corpo pt/EN e JSON-LD pt/EN; LOW1 descartado; S2, redação da skill e vermelho do test: tarefa ou descarte); (b) uma correção só via dev externo, com saída vermelha do S7; (c) check-all, push, corpo da PR (hoje diz S3 aplicado, só em parte), prechecagem, revisor sonnet; (d) merge só por `merge-green --pm` e com a linha `Dev externo:` confirmada pelo operador; (e) escopo da #149: sem registro do "pode abrir" na issue.
+  - Lição para a memória do revisor: no FAQ, conferir o JSON-LD contra o corpo visível em EN.
+  - Fila: 8.11, 8.12 e 8.5 para o arquiteto (sem build); 8.7 e 8.10 estão na PR #160.
   2. A triagem de segurança deixa review PENDING quando há achado (projectAgents#207, keen-platypus#542): conferir antes de chamar o revisor; apagar só com ordem do operador.
   3. Operador confirma a linha `Dev externo:` do docs/operacao.md. Merge só por `merge-green --pm`.
   4. Depois do merge: eventos `merge`, voltar ao main, limpar o ambiente do dev externo, fechar a rodada (custo).

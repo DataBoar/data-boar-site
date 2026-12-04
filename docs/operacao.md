@@ -4,6 +4,7 @@ Modo: autonomo
 Duelo: não
 Dev externo: opencode, em toda tarefa de implementação (ordem do operador, 03/dez/2026, no chat: "use o opencode como dev ext se precisar implementar algo")
 Pausa: não
+Segurança: modo=desligado (ordem do operador, 04/dez/2026, no chat: "desligue temporariamente o cyber sr por favor, ele fica impedindo progresso com comentarios FP entao mais atrapalha od q ajuda até ser corrigido"; temporário, só o operador religa)
 
 ## Regras vigentes
 

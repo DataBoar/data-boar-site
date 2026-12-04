@@ -14,6 +14,7 @@ metadata:
 - Correção de texto pode entrar só em pt: o corpo em EN mora no painel `data-lang-panel="en"` da própria página (`en/` é gerado), e a paridade testada não pega frase que faltou. Em cada bloco mudado, conferir o par (`git diff --word-diff`). Pedir ressalva sempre "em pt e EN" (`AGENTS.md`, paridade semântica).
 - A triagem de segurança pode deixar um review `PENDING` no PR, e aí `gh pr review` falha (repetiu-se em duas rodadas do #152). Não enviar nem apagar rascunho alheio: publicar como comentário e avisar quem chamou.
 - Na conferência, o mesmo PR pode ter ganho tarefa nova (no #152 entrou a #154): ler o diff inteiro desde o último head e a issue nova. Condição "antes de publicar" da issue sem registro vai na primeira linha de "Em aberto", porque `ressalvas` libera o merge pelo PM.
+- No FAQ, conferir também o JSON-LD (`head.en.json`) contra o corpo visível em EN: no #160 a correção entrou só no JSON-LD.
 
 **Why:** achados da revisão do PR #152.
 
