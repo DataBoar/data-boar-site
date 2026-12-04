@@ -88,15 +88,15 @@ Ordem do operador (15/nov): escopo por categoria, **sem citar marca**; vale o `.
 | ID | Tarefa | Dono | Status |
 | --- | --- | --- | --- |
 | 8.1 | Copy da #148: `<title>`, meta description e subtítulo do hero em `index.html` (pt e painel EN) e `head.en.json`; `/en/` regenerado | frontend-dev | Concluído (PR #150) |
-| 8.2 | [#151](https://github.com/DataBoar/data-boar-site/issues/151): abrangência além de LGPD/PII como texto no corpo das páginas (SEO), sem mudar design (inclui home e rodapé, só texto) | frontend-dev | Em andamento (PR #152; home e rodapé aprovados em 03/dez) |
+| 8.2 | [#151](https://github.com/DataBoar/data-boar-site/issues/151): abrangência além de LGPD/PII como texto no corpo das páginas (SEO), sem mudar design (inclui home e rodapé, só texto) | frontend-dev | Concluído (PR #152, 326f414) |
 | 8.3 | [#153](https://github.com/DataBoar/data-boar-site/issues/153): divulgar como recurso o Microsoft Graph e a família PostgreSQL quando saírem em release (adiada) | frontend-dev | Aguarda release do produto |
-| 8.4 | [#154](https://github.com/DataBoar/data-boar-site/issues/154): link no site (pt-BR e EN) para a página de apresentação | frontend-dev | Implementado na PR #152 (`d805b75`), revisão com ressalvas em `32eb3f5`; aguarda o sim do operador sobre endereço, lugar do link e prontidão |
+| 8.4 | [#154](https://github.com/DataBoar/data-boar-site/issues/154): link no site (pt-BR e EN) para a página de apresentação | frontend-dev | Concluído (PR #152, 326f414) |
 | 8.5 | [#155](https://github.com/DataBoar/data-boar-site/issues/155): autoria no site (AUTHORS, CITATION.cff, Author) e licença seguindo a do data-boar (P1; ponto do mascote em aberto, P6); só o operador em AUTHORS | frontend-dev | Próxima PR, depois da #152 |
 | 8.6 | [#149](https://github.com/DataBoar/data-boar-site/issues/149): alinhar .agents/skills e criar operar-site | frontend-dev | Liberada pelo operador ("se achar safe"), P3 |
 | 8.7 | [#156](https://github.com/DataBoar/data-boar-site/issues/156): SaaS próprio descrito como em construção em opensource.html (P5) | frontend-dev | Próxima PR, depois da #152 |
 | 8.8 | [#157](https://github.com/DataBoar/data-boar-site/issues/157): medir o contraste de cor e levar a lista concreta ao operador (P4); sem mudança no site | qa | Concluído (medição na issue); decisão P4 com o operador |
-| 8.9 | [#158](https://github.com/DataBoar/data-boar-site/issues/158): FAQ corrige a leitura de arquivos com senha (erro apontado pelo operador) | frontend-dev | Em implementação na PR #152 (texto aprovado pelo operador em 03/dez) |
-| 8.10 | [#159](https://github.com/DataBoar/data-boar-site/issues/159): follow-up da #152 (7z no FAQ, plano e custos) | frontend-dev | Aguarda o merge da #152 |
+| 8.9 | [#158](https://github.com/DataBoar/data-boar-site/issues/158): FAQ corrige a leitura de arquivos com senha (erro apontado pelo operador) | frontend-dev | Concluído (PR #152, 326f414) |
+| 8.10 | [#159](https://github.com/DataBoar/data-boar-site/issues/159): follow-up da #152 (7z no FAQ, plano e custos) | frontend-dev | Liberada |
 
 ## Fato registrado em 03/dez (8.2)
 
