@@ -19,7 +19,7 @@ Estimativas pelos preços da API, medidas por `~/.claude/skills/auditar-projeto/
 | 10 | 2026-12-04T01:55 | 0,17 | nada; 8.9 na #152 |
 | 11 | 2026-12-04T02:15 | 3,11 | nada na rodada; #152 mesclada pelo operador às 02:48 |
 | 12 | 2026-12-04T02:43 | 10,04 | nada; 8.6, 8.7 e 8.10 prontas no branch, PR espera o operador |
-| **Acumulado** | | **46,83** | |
+| **Acumulado** | | **84,40** | |
 
 ## Rodada 1, desde 2026-11-13T18:08
 
