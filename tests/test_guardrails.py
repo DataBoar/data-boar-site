@@ -1148,5 +1148,180 @@ class CategoryComparison(unittest.TestCase):
             )
 
 
+class AgentSkills(unittest.TestCase):
+    """D8.6-1..D8.6-5: skill structure and operar-site content guards.
+
+    Additive only — no existing checks change.
+    """
+
+    AGENTS_SKILLS_DIR = os.path.join(ROOT, ".agents", "skills")
+    CLAUDE_SKILLS_DIR = os.path.join(ROOT, ".claude", "skills")
+    SKILLS_LOCK = os.path.join(ROOT, "skills-lock.json")
+    OPERAR_SITE = os.path.join(AGENTS_SKILLS_DIR, "operar-site", "SKILL.md")
+
+    def test_D8_6_1_skill_frontmatter(self):
+        """D8.6-1: each directory in .agents/skills has SKILL.md with name == dir and non-empty description."""
+        if not os.path.isdir(self.AGENTS_SKILLS_DIR):
+            self.fail(".agents/skills ausente")
+        for entry in sorted(os.listdir(self.AGENTS_SKILLS_DIR)):
+            skill_dir = os.path.join(self.AGENTS_SKILLS_DIR, entry)
+            if not os.path.isdir(skill_dir):
+                continue
+            skill_md = os.path.join(skill_dir, "SKILL.md")
+            self.assertTrue(
+                os.path.isfile(skill_md), f"skill {entry}: SKILL.md ausente"
+            )
+            txt = _read(skill_md)
+            self.assertTrue(
+                txt.startswith("---"), f"skill {entry}: frontmatter '---' ausente"
+            )
+            # extract name
+            m_name = re.search(r"(?m)^name:\s*(.+)$", txt)
+            self.assertIsNotNone(
+                m_name, f"skill {entry}: campo 'name' ausente no frontmatter"
+            )
+            name_val = m_name.group(1).strip().strip('"').strip("'")
+            self.assertEqual(
+                name_val,
+                entry,
+                f"skill {entry}: name={name_val!r} != dir name",
+            )
+            # description non-empty
+            m_desc = re.search(r"(?m)^description:\s*(.+)$", txt)
+            self.assertIsNotNone(
+                m_desc, f"skill {entry}: campo 'description' ausente no frontmatter"
+            )
+            desc_val = m_desc.group(1).strip().strip('"').strip("'")
+            self.assertTrue(
+                desc_val, f"skill {entry}: description vazia"
+            )
+
+    def test_D8_6_2_claude_skills_symlinks(self):
+        """D8.6-2: .claude/skills mirrors .agents/skills as symlinks to ../../.agents/skills/<name>."""
+        if not os.path.isdir(self.AGENTS_SKILLS_DIR):
+            self.fail(".agents/skills ausente")
+        if not os.path.isdir(self.CLAUDE_SKILLS_DIR):
+            self.fail(".claude/skills ausente")
+        agent_names = {
+            d
+            for d in os.listdir(self.AGENTS_SKILLS_DIR)
+            if os.path.isdir(os.path.join(self.AGENTS_SKILLS_DIR, d))
+        }
+        claude_entries = os.listdir(self.CLAUDE_SKILLS_DIR)
+        self.assertEqual(
+            set(claude_entries),
+            agent_names,
+            f".claude/skills entries {sorted(claude_entries)} != .agents/skills {sorted(agent_names)}",
+        )
+        for name in sorted(agent_names):
+            link = os.path.join(self.CLAUDE_SKILLS_DIR, name)
+            self.assertTrue(
+                os.path.islink(link),
+                f".claude/skills/{name}: não é symlink (pasta real ou arquivo)",
+            )
+            target = os.readlink(link)
+            expected = f"../../.agents/skills/{name}"
+            self.assertEqual(
+                target,
+                expected,
+                f".claude/skills/{name}: target={target!r} != esperado {expected!r}",
+            )
+
+    def test_D8_6_3_skills_lock_coverage(self):
+        """D8.6-3: every skill in skills-lock.json has a directory in .agents/skills. Local skills (site-chrome, operar-site) are outside the lock."""
+        import json
+        self.assertTrue(
+            os.path.isfile(self.SKILLS_LOCK), "skills-lock.json ausente"
+        )
+        with open(self.SKILLS_LOCK, encoding="utf-8") as fh:
+            lock = json.load(fh)
+        lock_skills = set(lock.get("skills", {}).keys())
+        agent_names = {
+            d
+            for d in os.listdir(self.AGENTS_SKILLS_DIR)
+            if os.path.isdir(os.path.join(self.AGENTS_SKILLS_DIR, d))
+        }
+        local_skills = {"site-chrome", "operar-site"}
+        for skill in sorted(lock_skills):
+            self.assertIn(
+                skill,
+                agent_names,
+                f"skill do lock {skill!r} sem diretório em .agents/skills",
+            )
+        # skills in agent_names but not in lock must be a subset of the local ones
+        # (operar-site may not exist yet in the test commit)
+        extra = agent_names - lock_skills
+        self.assertTrue(
+            extra.issubset(local_skills),
+            f"skills fora do lock {sorted(extra)} devem ser subconjunto de {sorted(local_skills)}",
+        )
+        # site-chrome must already be present (it exists in current state)
+        self.assertIn("site-chrome", agent_names, "site-chrome ausente em .agents/skills")
+
+    def test_D8_6_4_operar_site_content(self):
+        """D8.6-4: operar-site/SKILL.md contains the mascot restriction phrase and key script/AGENTS.md references."""
+        self.assertTrue(
+            os.path.isfile(self.OPERAR_SITE), "operar-site/SKILL.md ausente"
+        )
+        txt = _read(self.OPERAR_SITE)
+        # exact mascot restriction phrase
+        self.assertIn(
+            "The mascot stays: it is non-negotiable.",
+            txt,
+            "frase exata 'The mascot stays: it is non-negotiable.' ausente",
+        )
+        # required keywords
+        for kw in (
+            "hero",
+            "scripts/build-en.py",
+            "scripts/sync-site-chrome.py",
+            "scripts/check-all.sh",
+            "scripts/pre-commit",
+            "AGENTS.md",
+        ):
+            self.assertIn(
+                kw,
+                txt,
+                f"operar-site: palavra-chave obrigatória {kw!r} ausente",
+            )
+
+    def test_D8_6_5_operar_site_no_forbidden(self):
+        """D8.6-5: operar-site/SKILL.md matches none of the four vendor-name patterns from
+        CategoryComparison.FORBIDDEN (BigID, OneTrust, Collibra, Thales) nor any AntiOverclaim.FORBIDDEN.
+
+        Selects the vendor patterns from CategoryComparison.FORBIDDEN without copying literals.
+        Does NOT apply 'preço'/'price'/'vs'/'melhor'/'líder' because the skill must cite the prohibition.
+        Keeps all AntiOverclaim.FORBIDDEN. Does NOT scan locked skills (pricing, competitors).
+        """
+        self.assertTrue(
+            os.path.isfile(self.OPERAR_SITE), "operar-site/SKILL.md ausente"
+        )
+        txt = _read(self.OPERAR_SITE)
+        # Select exactly the four vendor-name patterns from CategoryComparison.FORBIDDEN (first four)
+        vendor_patterns = CategoryComparison.FORBIDDEN[:4]
+        # Assert each selected pattern contains the expected vendor name
+        expected_vendors = ("BigID", "OneTrust", "Collibra", "Thales")
+        for pat, vendor in zip(vendor_patterns, expected_vendors):
+            self.assertIn(
+                vendor,
+                pat,
+                f"vendor pattern {pat!r} does not contain expected vendor {vendor!r}",
+            )
+        # Apply vendor patterns
+        for pat in vendor_patterns:
+            m = re.search(pat, txt, re.IGNORECASE)
+            self.assertIsNone(
+                m,
+                f"operar-site: vendor pattern /{pat}/ casou -> {m.group(0) if m else ''}",
+            )
+        # Apply all AntiOverclaim.FORBIDDEN
+        for pat in AntiOverclaim.FORBIDDEN:
+            m = re.search(pat, txt, re.IGNORECASE)
+            self.assertIsNone(
+                m,
+                f"operar-site: padrão proibido AntiOverclaim /{pat}/ casou -> {m.group(0) if m else ''}",
+            )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
