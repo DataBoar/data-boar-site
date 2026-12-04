@@ -7,12 +7,11 @@ metadata:
 ## Estado atual (04/dez/2026, ler primeiro; o resto é histórico)
 
 - PR #160 (8.6 #149, 8.7 #156, 8.10 #159, gestão e memórias) aberta depois do "pode abrir" do operador no chat; em revisão. 1ª revisão (head 893caf4): corrigir.
-- Rodada 13 em andamento. Próximos passos, em ordem:
-  1. PM: corrigir `docs/custos.md` (acumulado, S13 da #159), `docs/plano.md` 8.6/8.7/8.10, MEMORY.md do revisor-senior; registrar `coordenacao` em #149, #156, #159.
-  2. Dev externo (opencode): B1 (pyright em tests/test_guardrails.py), B3 (description vazia aprovada; buscar só no frontmatter), B4 (skill operar-site citar AntiOverclaim, AntiLlmDecision e o arquivo de testes), S1 (mensagem cita `git config core.symlinks true`), S2 (lista fixa de skills locais), S3 (artigo e nome da opção no FAQ, pt e en).
-  3. check-all no SHA exato, push, corpo da PR (com LINT_HERE_EXIT), pré-checagem, segurança, conferência do revisor.
-  4. Operador: há um review PENDING vazio no #160; confirmar a linha `Dev externo:` do docs/operacao.md. Merge só por `merge-green --pm`.
-  5. Depois do merge: eventos `merge`, voltar ao main, limpar o ambiente do dev externo, fechar a rodada (custo).
+- Rodada 13 em andamento. Correções da 1ª revisão aplicadas e em commit (o opencode enfraqueceu o AntiOverclaim na 1ª entrega; recusado e restaurado: conferir sempre o diff dos testes). Próximos passos:
+  1. check-all, push, corpo da PR, pré-checagem, segurança, conferência do revisor.
+  2. A triagem de segurança deixa review PENDING quando há achado (projectAgents#207, keen-platypus#542): conferir antes de chamar o revisor; apagar só com ordem do operador.
+  3. Operador confirma a linha `Dev externo:` do docs/operacao.md. Merge só por `merge-green --pm`.
+  4. Depois do merge: eventos `merge`, voltar ao main, limpar o ambiente do dev externo, fechar a rodada (custo).
 - 8.5 (#155): marca e licença já correm na data-boar#2457; alinhar o texto do site a ela. #146 e #147 entraram no plano (8.11 e 8.12).
 
 **Rodada 4 encerrada (03/dez/2026), US$ 9,83:** PR #150 mesclada pelo operador (`6aa5528`), #148 fechada, site conferido no ar. A menção à autoria do mascote é informação pública (blogs do autor e do app): o operador disse que não há problema, não apontar de novo.
