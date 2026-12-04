@@ -71,3 +71,7 @@ Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencio
 - Formulário r1 enviado ao operador em 03/dez: docs/perguntas-cliente-r1-2026-12-03.pdf (P1 a P5).
 - Memória do revisor: commit 0885a9e só no branch local memoria/revisor-pr152 (conflitou no cherry-pick); levar na próxima PR, não apagar o branch.
 - Rodada 7 encerrada: US$ 3,36; parada no sim do operador (#154). Próximo "continue": rodada nova.
+
+## Rodada 8 em andamento (início 2026-12-03, após o fechamento da 7)
+- Operador avisou: respostas em PDF em docs/. Próximo: ler, registrar em docs/description.md e plano (commit local), aplicar no merge da PR #152 (@32eb3f5, revisor: ressalvas).
+- Sessão passou de 150 mil sem compactar: avisar o operador (README do framework).
