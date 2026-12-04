@@ -49,5 +49,10 @@ See also the `site-chrome` skill for full details.
 ## Content prohibitions
 No competitor names, satellite repo URLs, partner names, client names, prices, or plan names. Describe the rule by category only. See also `AGENTS.md` for the full site doctrine.
 
+## Guardrails (cite instead of duplicating)
+- `AntiOverclaim` — `tests/test_guardrails.py`
+- `AntiLlmDecision` — `tests/test_guardrails.py`
+
 ## Related
 - `AGENTS.md` — full site doctrine and roles
+- `tests/test_guardrails.py` — guardrail implementations

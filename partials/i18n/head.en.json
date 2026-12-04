@@ -282,7 +282,7 @@
             "name": "Does it work with ZIP files and password-protected files?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ZIP: yes, the inner contents are analyzed (with compressed-file scanning turned on). Password-protected: yes for PDF, ZIP (ZipCrypto), and 7z (with the compressed-files extra and compressed-file scanning enabled), as long as you provide the correct password in config.yaml. Data Boar does not guess or crack passwords: without the right password, the contents are not read and the report records the block. Password-protected Excel spreadsheets are not supported yet."
+              "text": "ZIP: yes, the inner contents are analyzed (with compressed-file scanning turned on). Password-protected: yes for PDF, ZIP (ZipCrypto), and 7z (with the compressed-files extra and compressed-file scanning turned on), as long as you provide the correct password in config.yaml. Data Boar does not guess or crack passwords: without the right password, the contents are not read and the report records the block. Password-protected Excel spreadsheets are not supported yet."
             }
           },
           {

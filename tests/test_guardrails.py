@@ -1175,22 +1175,22 @@ class AgentSkills(unittest.TestCase):
             self.assertTrue(
                 txt.startswith("---"), f"skill {entry}: frontmatter '---' ausente"
             )
-            # extract name
-            m_name = re.search(r"(?m)^name:\s*(.+)$", txt)
-            self.assertIsNotNone(
-                m_name, f"skill {entry}: campo 'name' ausente no frontmatter"
-            )
+            # extract name (only within frontmatter block: between first two --- lines)
+            frontmatter_end = txt.find("\n---", 3)
+            fm = txt[:frontmatter_end] if frontmatter_end != -1 else txt
+            m_name = re.search(r"(?m)^name:[ \t]*(.+)$", fm)
+            if m_name is None:
+                self.fail(f"skill {entry}: campo 'name' ausente no frontmatter")
             name_val = m_name.group(1).strip().strip('"').strip("'")
             self.assertEqual(
                 name_val,
                 entry,
                 f"skill {entry}: name={name_val!r} != dir name",
             )
-            # description non-empty
-            m_desc = re.search(r"(?m)^description:\s*(.+)$", txt)
-            self.assertIsNotNone(
-                m_desc, f"skill {entry}: campo 'description' ausente no frontmatter"
-            )
+            # description non-empty (only within frontmatter)
+            m_desc = re.search(r"(?m)^description:[ \t]*(.+)$", fm)
+            if m_desc is None:
+                self.fail(f"skill {entry}: campo 'description' ausente no frontmatter")
             desc_val = m_desc.group(1).strip().strip('"').strip("'")
             self.assertTrue(
                 desc_val, f"skill {entry}: description vazia"
@@ -1217,14 +1217,14 @@ class AgentSkills(unittest.TestCase):
             link = os.path.join(self.CLAUDE_SKILLS_DIR, name)
             self.assertTrue(
                 os.path.islink(link),
-                f".claude/skills/{name}: não é symlink (pasta real ou arquivo)",
+                f".claude/skills/{name}: não é symlink (pasta real ou arquivo); se estiver no Windows, verifique `git config core.symlinks true`",
             )
             target = os.readlink(link)
             expected = f"../../.agents/skills/{name}"
             self.assertEqual(
                 target,
                 expected,
-                f".claude/skills/{name}: target={target!r} != esperado {expected!r}",
+                f".claude/skills/{name}: target={target!r} != esperado {expected!r}; se estiver no Windows, verifique `git config core.symlinks true`",
             )
 
     def test_D8_6_3_skills_lock_coverage(self):
@@ -1255,8 +1255,12 @@ class AgentSkills(unittest.TestCase):
             extra.issubset(local_skills),
             f"skills fora do lock {sorted(extra)} devem ser subconjunto de {sorted(local_skills)}",
         )
-        # site-chrome must already be present (it exists in current state)
+        # site-chrome must be present and outside the lock (local skill)
         self.assertIn("site-chrome", agent_names, "site-chrome ausente em .agents/skills")
+        self.assertIn("site-chrome", extra, "site-chrome deve estar fora do lock (skill local)")
+        # if operar-site exists, it must also be outside the lock (local skill)
+        if "operar-site" in agent_names:
+            self.assertIn("operar-site", extra, "operar-site deve estar fora do lock (skill local)")
 
     def test_D8_6_4_operar_site_content(self):
         """D8.6-4: operar-site/SKILL.md contains the mascot restriction phrase and key script/AGENTS.md references."""
