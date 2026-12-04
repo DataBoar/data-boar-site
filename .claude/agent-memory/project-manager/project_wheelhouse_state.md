@@ -78,3 +78,4 @@ Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencio
 - Respostas r1 registradas (plano 8.5 a 8.7, P4 e P6 abertas). docs/respostas-cliente-r1-2026-12-03.pdf fica SEM commit (repo público; P5 tem detalhe comercial) até o operador decidir.
 - P4: medir color-contrast (páginas e seletores) e levar a lista ao operador; não há lista concreta registrada.
 - Antes do merge da #152 ainda faltam: sim na #154 (endereço, lugar, prontidão), "It does LGPD inventory", textos antigos nos commits.
+- P6 respondida no chat: nome, logos e mascote reservados (8.5). Correção do NOTICE e docs/MASCOT.md é no data-boar, fora deste repo (auditor: só issue, com ok do operador).

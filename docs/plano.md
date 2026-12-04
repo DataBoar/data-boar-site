@@ -107,10 +107,10 @@ Demonstração do OneDrive delegado: conta real, dados todos sintéticos (nenhum
 | P2 | Só o operador | 8.5 |
 | P3 | Pode fazer agora se for seguro | 8.6 |
 | P5 | Descrever como em construção | 8.7 |
+| P6 | Pelo usuário, no chat (03/dez): nome, logos e mascote devem ser marca (TM) e copyright dele; o BSD-3 do mascote no data-boar foi engano | 8.5 |
 
 ## Perguntas em aberto
 
 | ID | Pergunta | Suposição | Depende dela |
 | --- | --- | --- | --- |
 | P4 | Contraste: o operador pede os pontos concretos antes de decidir | Nada muda até a lista medida | tarefa a criar |
-| P6 | O NOTICE do data-boar licencia o mascote em BSD-3; reservar o mascote no site diverge dele | Site em BSD-3 como o data-boar, sem declarar nada sobre o mascote até a resposta | 8.5 |
