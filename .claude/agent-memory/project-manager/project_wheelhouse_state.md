@@ -4,6 +4,13 @@ description: Estado do site/índice de wheels (simple/), entregáveis 2, 4, 5 (b
 metadata:
   type: project
 ---
+## Estado atual (04/dez/2026, ler primeiro; o resto é histórico)
+
+- Branch `docs/pos-152`, sem push. PR única pronta para abrir (8.6 #149, 8.7 #156, 8.10 #159 + gestão e memórias). Escopo já mostrado; falta o "pode abrir" do operador ("deixa" foi só sobre manter as linhas de memória).
+- Antes de abrir: `scripts/check-all.sh` no SHA exato (commits de memória vieram depois do 8e111ee). Depois: pré-checagem, cyber, revisor, merge.
+- Depois de publicar: fechar o painel do agente herdr `ocsite`, apagar o brief temporário e a ref `backup/pre-site-epic`.
+- 8.5 (#155): marca e licença já correm na data-boar#2457; alinhar o texto do site a ela. #146 e #147 fora do plano: perguntar.
+
 **Rodada 4 encerrada (03/dez/2026), US$ 9,83:** PR #150 mesclada pelo operador (`6aa5528`), #148 fechada, site conferido no ar. A menção à autoria do mascote é informação pública (blogs do autor e do app): o operador disse que não há problema, não apontar de novo.
 Próximos passos:
 - #151 [8.2]: PR #152 em `ff80ae5` (`CHECK_ALL_EXIT=0`), com o lede da home e o rodapé aprovados pelo operador (pt e EN confirmados). Revisor ainda não conferiu esse head. Segurança: último resultado `sem-achados` em `51fd13e`; conferir no PR o veredito do head. Próximo: prechecagem, revisor (conferência, sonnet), merge por `merge-green --pm` ou operador.

@@ -1,5 +1,7 @@
-- [Estado do wheelhouse e do plano](project_wheelhouse_state.md) — #150 mesclada (03/dez); #151 aguarda ok do escopo no branch docs/151-escopo-corpo
+- [Estado do wheelhouse e do plano](project_wheelhouse_state.md) — 04/dez: PR de 8.6/8.7/8.10 pronta no docs/pos-152, falta o "pode abrir"
 - [Regras de trabalho do operador](feedback_site_workflow.md) — PR pronta + vai, main só por PR, index-url exclusivo, sem trailers, sem regex em HTML, limpar só as minhas branches
 - [Armadilhas de infra](reference_infra_gotchas.md) — Cloudflare 403 no urllib, `~` vira `.`, issue de registro #103
 - [Demo do Graph: dados sintéticos](project_demo_dados_sinteticos.md) — conta real, nenhum dado pessoal verdadeiro
 - [Autocompactação em 400k](feedback_autocompact_400k.md) — escolha do operador (recomendação da Anthropic); não sugerir mudar
+- [Conferir os outros PMs antes de perguntar](feedback_conferir_antes_de_perguntar.md) — decisão pode já estar com Owl/boar-pm
+- [opencode como dev externo no site](project_opencode_dev_externo.md) — ordem do operador e o que conferir no que ele entrega
