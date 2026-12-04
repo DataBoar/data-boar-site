@@ -28,7 +28,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "inLanguage": "en",
-  "dateModified": "2026-12-03",
+  "dateModified": "2026-12-04",
   "mainEntity": [
     {
       "@type": "Question",
@@ -83,7 +83,7 @@
       "name": "Does it work with ZIP files and password-protected files?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ZIP: yes, the inner contents are analyzed (with compressed-file scanning turned on). Password-protected: yes for PDF, ZIP (ZipCrypto), and 7z (with the compressed-files extra), as long as you provide the correct password in config.yaml. Data Boar does not guess or crack passwords: without the right password, the contents are not read and the report records the block. Password-protected Excel spreadsheets are not supported yet."
+        "text": "ZIP: yes, the inner contents are analyzed (with compressed-file scanning turned on). Password-protected: yes for PDF, ZIP (ZipCrypto), and 7z (with the compressed-files extra and compressed-file scanning enabled), as long as you provide the correct password in config.yaml. Data Boar does not guess or crack passwords: without the right password, the contents are not read and the report records the block. Password-protected Excel spreadsheets are not supported yet."
       }
     },
     {
@@ -279,7 +279,7 @@
 
     <h3>Does it work with ZIP and password-protected files?</h3>
     <p><strong>ZIP: yes</strong>, the inner contents are analyzed (with compressed-file scanning turned on).<br>
-    <strong>Password-protected: yes</strong> for PDF, ZIP (ZipCrypto), and 7z (with the compressed-files extra), as long as you provide the correct password in <code>config.yaml</code>. Data Boar does not guess or crack passwords: without the right password, the contents are not read and the report records the block. Password-protected Excel spreadsheets are not supported yet.</p>
+    <strong>Password-protected: yes</strong> for PDF, ZIP (ZipCrypto), and 7z (with the compressed-files extra and compressed-file scanning enabled), as long as you provide the correct password in <code>config.yaml</code>. Data Boar does not guess or crack passwords: without the right password, the contents are not read and the report records the block. Password-protected Excel spreadsheets are not supported yet.</p>
 
     <h3>On an older computer, will it take forever?</h3>
     <p><strong>No,</strong> if you only point at the client or working-documents folder — don’t scan the whole disk (<code>C:\</code>). Then the scan usually takes minutes, not all night — and stays offline during analysis.</p>
@@ -326,7 +326,7 @@
 </div>
 
 <!-- page-updated:begin -->
-<div class="wrap page-updated">Last updated <time datetime="2026-12-03">December 3, 2026</time></div>
+<div class="wrap page-updated">Last updated <time datetime="2026-12-04">December 4, 2026</time></div>
 <!-- page-updated:end -->
 </main>
 
