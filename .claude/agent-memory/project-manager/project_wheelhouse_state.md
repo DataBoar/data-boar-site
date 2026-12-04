@@ -106,8 +106,9 @@ Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencio
 - Rodada 11 encerrada. S15: operador mandou manter e corrigir no produto (avisado boar-pm). merge-green --pm recusou: operador roda `merge-green data-boar-site#152`. Depois do merge: evento merge nas issues, conferir site no ar, voltar ao main, levar commits locais e o branch memoria/revisor-pr152 na próxima PR (8.5 a 8.10).
 - #152 mesclada pelo operador (326f414, 04/dez 02:48 UTC); FAQ conferido no ar. Branch de trabalho do PM: docs/pos-152 (commits locais, sem push, vão na próxima PR junto com memoria/revisor-pr152). Próximo: desenhos de 8.5 (#155) e 8.6 (#149); 8.7 (#156) e 8.10 (#159) trilha rápida; decidir antes uma PR épica só.
 
-## Rodada 12 em andamento (início 2026-12-04T02:50)
+## Rodada 12 em andamento (início 2026-12-04T02:43:08)
 - Contexto: a sessão já abre perto de 136 mil tokens (aviso contexto-pm 1).
 - Branch de trabalho: docs/pos-152, no clone, commits locais assinados e sem trailers; sem push antes de mostrar o escopo ao operador (main só por PR).
 - Uma PR épica: 8.5 (#155), 8.6 (#149), 8.7 (#156), 8.10 (#159) + memória/custos; falta trazer o branch local memoria/revisor-pr152.
 - Próximos passos: (1) arquiteto desenha 8.5, 8.6 e P3 (#147); (2) 8.7 e 8.10 trilha rápida; (3) frontend-dev implementa; (4) mostrar escopo, abrir PR, cyber, revisor.
+- contexto-pm 3 (344k): compactação automática não configurada; avisar o operador. #146/#147 sem linha no plano: perguntar ao operador. 8.5: sabatina com o operador (licença de images/ x data-boar#2457 aberta) antes do desenho. Em andamento: rótulos trilha rápida 156/159, 8.10 (parte do PM), arquiteto na 8.6.
