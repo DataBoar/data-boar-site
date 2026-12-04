@@ -100,3 +100,4 @@ Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencio
 - Operador aprovou o texto da #158 e mandou juntar na #152. frontend-dev implementa; depois cyber (SHA novo) e revisor (conferência).
 - DOCX/PPTX com senha: sem issue aberta no data-boar (#828 fechada); o operador cobra o PM de lá, não criar issue.
 - Rodada 10 encerrada. #152 @df9cb54: segurança rodou, há advisory em rascunho (rótulo advisory-aberto) que bloqueia o merge e a pré-checagem; só o operador decide. Revisor ainda não conferiu esse head. EN da 8.9 não lido pelo operador. data-boar#2459 (bug, P0) = T17.1 no boar-pm, primeiro item da próxima PR épica.
+- Operador (03/dez, chat): "para o merge, sim" (#154). Falta: operador fechar GHSA-rqvp e tirar advisory-aberto; prechecagem; revisor (sonnet) no df9cb54; merge-green --pm data-boar-site#152.
