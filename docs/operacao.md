@@ -4,6 +4,7 @@ Modo: autonomo
 Duelo: não
 Dev externo: opencode, em toda tarefa de implementação (ordem do operador, 03/dez/2026, no chat: "use o opencode como dev ext se precisar implementar algo")
 Pausa: não
+Contexto do PM: aviso=300000 passo=60000 janela=400000 (pedido do operador, 04/dez/2026; a trava ainda não lê esta linha, projectAgents#210: um aviso `[contexto-pm]` abaixo de 300 mil reais é só repetir o comando; anotar a memória a partir de 300 mil e de novo a cada 60 mil)
 Segurança: modo=desligado (ordem do operador, 04/dez/2026, no chat: "desligue temporariamente o cyber sr por favor, ele fica impedindo progresso com comentarios FP entao mais atrapalha od q ajuda até ser corrigido"; temporário, só o operador religa)
 
 ## Regras vigentes
