@@ -96,6 +96,7 @@ Ordem do operador (15/nov): escopo por categoria, **sem citar marca**; vale o `.
 | 8.7 | [#156](https://github.com/DataBoar/data-boar-site/issues/156): SaaS próprio descrito como em construção em opensource.html (P5) | frontend-dev | Próxima PR, depois da #152 |
 | 8.8 | [#157](https://github.com/DataBoar/data-boar-site/issues/157): medir o contraste de cor e levar a lista concreta ao operador (P4); sem mudança no site | qa | Concluído (medição na issue); decisão P4 com o operador |
 | 8.9 | [#158](https://github.com/DataBoar/data-boar-site/issues/158): FAQ corrige a leitura de arquivos com senha (erro apontado pelo operador) | frontend-dev | Em implementação na PR #152 (texto aprovado pelo operador em 03/dez) |
+| 8.10 | [#159](https://github.com/DataBoar/data-boar-site/issues/159): follow-up da #152 (7z no FAQ, plano e custos) | frontend-dev | Aguarda o merge da #152 |
 
 ## Fato registrado em 03/dez (8.2)
 
