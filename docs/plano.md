@@ -90,8 +90,18 @@ Ordem do operador (15/nov): escopo por categoria, **sem citar marca**; vale o `.
 | 8.1 | Copy da #148: `<title>`, meta description e subtítulo do hero em `index.html` (pt e painel EN) e `head.en.json`; `/en/` regenerado | frontend-dev | Concluído (PR #150) |
 | 8.2 | [#151](https://github.com/DataBoar/data-boar-site/issues/151): abrangência além de LGPD/PII como texto no corpo das páginas (SEO), sem mudar design (inclui home e rodapé, só texto) | frontend-dev | Em andamento (PR #152; home e rodapé aprovados em 03/dez) |
 | 8.3 | [#153](https://github.com/DataBoar/data-boar-site/issues/153): divulgar como recurso o Microsoft Graph e a família PostgreSQL quando saírem em release (adiada) | frontend-dev | Aguarda release do produto |
-| 8.4 | [#154](https://github.com/DataBoar/data-boar-site/issues/154): link no site (pt-BR e EN) para a página de apresentação | frontend-dev | Em implementação (commit local); demonstração é pública sem login por decisão do operador |
+| 8.4 | [#154](https://github.com/DataBoar/data-boar-site/issues/154): link no site (pt-BR e EN) para a página de apresentação | frontend-dev | Implementado na PR #152 (`d805b75`), revisão com ressalvas em `32eb3f5`; aguarda o sim do operador sobre endereço, lugar do link e prontidão |
 
 ## Fato registrado em 03/dez (8.2)
 
 Demonstração do OneDrive delegado: conta real, dados todos sintéticos (nenhum dado pessoal verdadeiro). Ver `docs/description.md`. A frase pública e o destino do alerta de segurança da PR #152 aguardam o operador.
+
+## Perguntas em aberto (formulário rodada 1, 03/dez)
+
+| ID | Pergunta | Suposição | Depende dela |
+| --- | --- | --- | --- |
+| P1 | Licença do site | Todos os direitos reservados; nenhum arquivo de licença publicado sem resposta | 8.5 (#155) |
+| P2 | Quem entra em AUTHORS e CITATION.cff | Só o operador | 8.5 (#155) |
+| P3 | Quando alinhar `.agents/skills` e criar `operar-site` | Depois da autoria | #149 |
+| P4 | Contraste de cor (`color-contrast`) | Corrigir sem mudar design, hero ou mascote, com antes e depois | tarefa a criar |
+| P5 | "SaaS nosso" em `opensource.html` | Dizer que está em construção; texto não muda sem resposta | texto do site |

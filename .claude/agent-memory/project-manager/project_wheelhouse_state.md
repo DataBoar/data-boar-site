@@ -67,3 +67,6 @@ Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencio
 - 7.x / #151 e #154, PR #152 @32eb3f5 (com o PM): apagar o review PENDING 6176810216 é do operador (ou com "apaga"); pré-checagem; revisor-senior (sonnet, texto fixo de conferência); `corrigir` volta ao operador (já houve 3 rodadas); merge (operador ou `merge-green --pm data-boar-site#152`); conferir #151, #154, site no ar e link da demonstração; clone ao main.
 - Depois: #155 (8.5 autoria) com linha no plano; criar tarefa de color-contrast.
 - Commits locais no branch `docs/151-escopo-corpo` sem push (main é PR-only): não empurrar antes do merge.
+- Revisor em 32eb3f5: `ressalvas` (review 6181405299). Merge espera o sim do operador na #154 (endereço, lugar do link, ambiente pronto). Ressalvas a destinar antes do merge: S10 "It does LGPD inventory" (operador), S11 linha 8.4 (corrigida no commit local), color-contrast (P4), resto da conferência visual, textos antigos nos commits (operador; squash vetado).
+- Formulário r1 enviado ao operador em 03/dez: docs/perguntas-cliente-r1-2026-12-03.pdf (P1 a P5).
+- Memória do revisor: commit 0885a9e trazido para o branch docs/151-escopo-corpo.
