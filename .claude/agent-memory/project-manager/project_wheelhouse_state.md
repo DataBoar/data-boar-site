@@ -75,3 +75,6 @@ Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencio
 ## Rodada 8 em andamento (início 2026-12-03, após o fechamento da 7)
 - Operador avisou: respostas em PDF em docs/. Próximo: ler, registrar em docs/description.md e plano (commit local), aplicar no merge da PR #152 (@32eb3f5, revisor: ressalvas).
 - Sessão passou de 150 mil sem compactar: avisar o operador (README do framework).
+- Respostas r1 registradas (plano 8.5 a 8.7, P4 e P6 abertas). docs/respostas-cliente-r1-2026-12-03.pdf fica SEM commit (repo público; P5 tem detalhe comercial) até o operador decidir.
+- P4: medir color-contrast (páginas e seletores) e levar a lista ao operador; não há lista concreta registrada.
+- Antes do merge da #152 ainda faltam: sim na #154 (endereço, lugar, prontidão), "It does LGPD inventory", textos antigos nos commits.

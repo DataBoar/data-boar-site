@@ -11,3 +11,11 @@ Palavras do operador, relatadas pela sessão auditora no chat: "mais uma vez, NA
 ## 2026-12-03: origem dos dados da demonstração (pelo operador, no chat)
 
 Os dados da demonstração vêm da pasta pública `tests/data` do `DataBoar/data-boar`, usada para validar o produto. São sintéticos e já publicados em outros lugares. Não está aberto a discussão.
+
+## Respostas do operador (formulário rodada 1, 03/dez/2026, Fabio Leitao)
+
+- Licença do site: seguir o que está documentado no data-boar; o mascote é, no mínimo, marca e copyright do operador.
+- AUTHORS: só o operador.
+- Alinhamento das skills dos agentes (#149): pode ser feito agora, se for seguro.
+- Contraste de cor: o operador pede os pontos concretos; pode decidir um a um.
+- SaaS próprio: descrever como em construção.
