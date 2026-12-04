@@ -10,9 +10,16 @@ Estimativas pelos preços da API, medidas por `~/.claude/skills/auditar-projeto/
 | 2 | 2026-11-13T19:35 | 7,27 | #106 (PR #107, mesclada pelo operador) |
 | 3 | 2026-11-14T04:13 | 19,42 | #108 (PR #109, mesclada pelo operador) e PR #111 (plano do entregável 7) |
 | 4 | 2026-11-15T23:57 | 9,83 | #148 (PR #150, mesclada pelo operador); criada a #151 |
+| 5 | 2026-12-03T15:44 | 17,50 | nada; correções da #152 |
+| 6 | 2026-12-03T18:19 | 3,74 | nada; demonstração na #152, criada a #155 |
+| 7a | 2026-12-03T19:21 | 0,71 | nada; pausa por limite de uso |
 | 7 | 2026-12-03T19:49 | 3,36 | nada mesclado; #152 revisada (ressalvas), formulário r1 |
 | 8 | 2026-12-04T01:05 | 2,41 | nada mesclado; respostas r1, #156 e data-boar#2457 |
-| **Acumulado** | | **46,83** | |
+| 9 | 2026-12-04T01:35 | 2,30 | nada; #157 medida, #158 |
+| 10 | 2026-12-04T01:55 | 0,17 | nada; 8.9 na #152 |
+| 11 | 2026-12-04T02:15 | 3,11 | nada na rodada; #152 mesclada pelo operador às 02:48 |
+| 12 | 2026-12-04T02:43 | 10,04 | nada; 8.6, 8.7 e 8.10 prontas no branch, PR espera o operador |
+| **Acumulado** | | **84,40** | |
 
 ## Rodada 1, desde 2026-11-13T18:08
 
@@ -70,7 +77,7 @@ Estimativas pelos preços da API, medidas por `~/.claude/skills/auditar-projeto/
 - Por tarefa: coordenação 2,59 · 8.2 0,53 · 8.4 0,47 · sem tarefa identificada 0,15.
 - **Entregas:** frase B e link da demonstração no PR #152 (SHA `32eb3f5`); tarefa 8.5 criada (#155). Não mesclada: aguarda decisão do operador sobre alertas de segurança.
 
-## Rodada 7, desde 2026-12-03T19:21:41
+## Rodada 7a, desde 2026-12-03T19:21:41
 
 - Total estimado: US$ 0,71 desde 2026-12-03T19:21:41 UTC.
 - Por agente: project-manager 0,66 · sessão sem agente 0,04.
@@ -93,8 +100,29 @@ Estimativas pelos preços da API, medidas por `~/.claude/skills/auditar-projeto/
 
 ## Rodada 9, desde 2026-12-04T01:35
 
-[evento] tipo: custo · tarefa: - · de: project-manager · para: usuario · ref: 2026-12-04T01:35:00
-Total estimado: US$ 2,30 desde 2026-12-04T01:35:00 UTC.
-Por agente: qa-senior 1,47 · project-manager 0,78 · sessão sem agente 0,04.
-Por tarefa: 8.8 1,47 · coordenação 0,78 · sem tarefa identificada 0,04.
+- Total estimado: US$ 2,30 desde 2026-12-04T01:35:00 UTC.
+- Por agente: qa-senior 1,47 · project-manager 0,78 · sessão sem agente 0,04.
+- Por tarefa: 8.8 1,47 · coordenação 0,78 · sem tarefa identificada 0,04.
 - **Entregas:** medição de contraste (#157), FAQ de senha registrado (#158); nada mesclado.
+
+## Rodada 10, desde 2026-12-04T01:55
+
+- Total estimado: US$ 0,17 desde 2026-12-04T01:55:00 UTC.
+- Por agente: project-manager 0,15 · cyber-senior 0,02.
+- Por tarefa: coordenação 0,15 · 8.2 0,02.
+- **Entregas:** 8.9 na PR #152 (df9cb54), DataBoar/data-boar#2459 aberta e assumida pelo boar-pm (T17.1); nada mesclado.
+
+## Rodada 11, desde 2026-12-04T02:15
+
+- Total estimado: US$ 3,11 desde 2026-12-04T02:15:00 UTC.
+- Por agente: revisor-senior 2,03 · project-manager 1,08.
+- Por tarefa: 8.2 2,03 · coordenação 1,08.
+- **Entregas:** #152 revisada (ressalvas), merge entregue ao operador; #159 criada.
+
+## Rodada 12, desde 2026-12-04T02:43:08
+
+- Total estimado: US$ 10,04 (evento na #103).
+- Por agente: project-manager 8,65 · arquiteto-senior 1,31 · sessão sem agente 0,08.
+- Por tarefa: coordenação 8,65 · 8.6 1,31 · sem tarefa identificada 0,08.
+- **Entregas:** 8.6, 8.7 e 8.10 pelo opencode; check-all verde; nada mesclado.
+- **Atenção:** sessão longa do PM; opencode precisou de correções no D8.6-5 e no painel EN do FAQ.
