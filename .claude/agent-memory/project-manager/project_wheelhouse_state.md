@@ -93,3 +93,4 @@ Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencio
 - P4: criar tarefa 8.8 e issue; medir contraste (qa-senior) e levar a lista ao operador.
 - 8.4 já implementada (#152); designs de 8.5/8.6 esperam a #152 (um agente por branch, main só por PR); 8.7 é trilha rápida.
 
+- 8.9 (#158): FAQ "com senha: não" está errado; evidência e texto proposto na issue; DOCX não usa senha no código v1.8.0. Aguarda o operador (texto; entrar na #152; issue no data-boar).
