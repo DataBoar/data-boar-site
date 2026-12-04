@@ -44,7 +44,7 @@ See also the `site-chrome` skill for full details.
 - One PR per theme, only to `main`
 - Commit signed by SSH (the HITL is the sole author; no tool co-authorship or session trailers)
 - "evidence, not legal conclusion"
-- neither LLM nor generative model "decides" findings
+- no LLM or generative model "decides" findings
 
 ## Content prohibitions
 No competitor names, satellite repo URLs, partner names, client names, prices, or plan names. Describe the rule by category only. See also `AGENTS.md` for the full site doctrine.

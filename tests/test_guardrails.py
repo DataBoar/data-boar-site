@@ -1173,11 +1173,13 @@ class AgentSkills(unittest.TestCase):
             )
             txt = _read(skill_md)
             self.assertTrue(
-                txt.startswith("---"), f"skill {entry}: frontmatter '---' ausente"
+                txt.startswith("---"), f"skill {entry}: frontmatter '---' inicial ausente"
             )
             # extract name (only within frontmatter block: between first two --- lines)
             frontmatter_end = txt.find("\n---", 3)
-            fm = txt[:frontmatter_end] if frontmatter_end != -1 else txt
+            if frontmatter_end == -1:
+                self.fail(f"skill {entry}: frontmatter não tem linha de fechamento '---'")
+            fm = txt[:frontmatter_end]
             m_name = re.search(r"(?m)^name:[ \t]*(.+)$", fm)
             if m_name is None:
                 self.fail(f"skill {entry}: campo 'name' ausente no frontmatter")
