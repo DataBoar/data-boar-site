@@ -106,3 +106,10 @@ Total estimado: US$ 0,17 desde 2026-12-04T01:55:00 UTC.
 Por agente: project-manager 0,15 · cyber-senior 0,02.
 Por tarefa: coordenação 0,15 · 8.2 0,02.
 - **Entregas:** 8.9 na PR #152 (df9cb54), DataBoar/data-boar#2459 aberta e assumida pelo boar-pm (T17.1); nada mesclado.
+
+## Rodada 11, desde 2026-12-04T02:15
+
+Total estimado: US$ 3,11 desde 2026-12-04T02:15:00 UTC.
+Por agente: revisor-senior 2,03 · project-manager 1,08.
+Por tarefa: 8.2 2,03 · coordenação 1,08.
+- **Entregas:** #152 revisada (ressalvas), merge entregue ao operador; #159 criada.

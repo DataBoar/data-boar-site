@@ -103,3 +103,4 @@ Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencio
 - Operador (03/dez, chat): "para o merge, sim" (#154). Falta: operador fechar GHSA-rqvp e tirar advisory-aberto; prechecagem; revisor (sonnet) no df9cb54; merge-green --pm data-boar-site#152.
 
 - Revisor em df9cb54: pode mesclar com ressalvas (comentário 7398893073). Trava do merge: review PENDING 6181961989 (operador resolve) e revisor republica como review. S15 com o operador. S12-S14 = 8.10 (#159).
+- Rodada 11 encerrada. S15: operador mandou manter e corrigir no produto (avisado boar-pm). merge-green --pm recusou: operador roda `merge-green data-boar-site#152`. Depois do merge: evento merge nas issues, conferir site no ar, voltar ao main, levar commits locais e o branch memoria/revisor-pr152 na próxima PR (8.5 a 8.10).
