@@ -70,3 +70,4 @@ Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencio
 - Revisor em 32eb3f5: `ressalvas` (review 6181405299). Merge espera o sim do operador na #154 (endereço, lugar do link, ambiente pronto). Ressalvas a destinar antes do merge: S10 "It does LGPD inventory" (operador), S11 linha 8.4 (corrigida no commit local), color-contrast (P4), resto da conferência visual, textos antigos nos commits (operador; squash vetado).
 - Formulário r1 enviado ao operador em 03/dez: docs/perguntas-cliente-r1-2026-12-03.pdf (P1 a P5).
 - Memória do revisor: commit 0885a9e só no branch local memoria/revisor-pr152 (conflitou no cherry-pick); levar na próxima PR, não apagar o branch.
+- Rodada 7 encerrada: US$ 3,36; parada no sim do operador (#154). Próximo "continue": rodada nova.
