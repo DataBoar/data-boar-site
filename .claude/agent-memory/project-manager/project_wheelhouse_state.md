@@ -85,3 +85,4 @@ Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencio
 - 8.5/marca: LICENSING_OPEN_CORE_AND_COMMERCIAL.md lido inteiro (rascunho de política): BSD não renuncia marca/trade dress de nome e mascote (linha 21); recomenda registro e TRADEMARK.md. A divergência a corrigir é o copyright da arte concedido em BSD (NOTICE, MASCOT, COPYRIGHT_AND_TRADEMARK).
 - Rodada 8, contexto 530k: próximo passo = issue de marca no data-boar (ordem do operador), comentar #155, fechar rodada (custo) e pedir /clear. #152 segue no sim do operador.
 - Issue de alinhamento aberta no data-boar: https://github.com/DataBoar/data-boar/issues/2457. #155 comentada.
+- Rodada 8 encerrada (US$ 2,41). Próximo "continue": sim do operador na #154 (endereço, lugar, prontidão), "It does LGPD inventory", textos antigos nos commits; P4 medir contraste; PDF respondido sem commit.

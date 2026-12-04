@@ -11,7 +11,8 @@ Estimativas pelos preços da API, medidas por `~/.claude/skills/auditar-projeto/
 | 3 | 2026-11-14T04:13 | 19,42 | #108 (PR #109, mesclada pelo operador) e PR #111 (plano do entregável 7) |
 | 4 | 2026-11-15T23:57 | 9,83 | #148 (PR #150, mesclada pelo operador); criada a #151 |
 | 7 | 2026-12-03T19:49 | 3,36 | nada mesclado; #152 revisada (ressalvas), formulário r1 |
-| **Acumulado** | | **44,42** | |
+| 8 | 2026-12-04T01:05 | 2,41 | nada mesclado; respostas r1, #156 e data-boar#2457 |
+| **Acumulado** | | **46,83** | |
 
 ## Rodada 1, desde 2026-11-13T18:08
 
@@ -82,3 +83,10 @@ Estimativas pelos preços da API, medidas por `~/.claude/skills/auditar-projeto/
 - **Por agente:** project-manager 2,01 · revisor-senior 1,28 · sessão sem agente 0,06.
 - **Por tarefa:** coordenação 2,01 · 8.2 1,28 · sem tarefa identificada 0,06.
 - **Entregas:** revisão da PR #152 e formulário de perguntas r1; nada mesclado.
+
+## Rodada 8, desde 2026-12-04T01:05
+
+- **Total:** US$ 2,41 (evento publicado em #103).
+- **Por agente:** project-manager 2,41. **Por tarefa:** coordenação 2,41.
+- **Entregas:** respostas r1 registradas, #156, DataBoar/data-boar#2457; nada mesclado.
+- **Atenção:** sessão sem compactação automática.
