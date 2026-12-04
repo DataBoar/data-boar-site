@@ -1,0 +1,1 @@
+- [Base ausente e onde ficam as decisões](project_base_ausente.md) — sem arquitetura.md/decisoes.md; ADRs em docs/adr; guardrails aditivos em test_guardrails.py
