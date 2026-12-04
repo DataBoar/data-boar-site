@@ -4,6 +4,15 @@ description: Estado do site/índice de wheels (simple/), entregáveis 2, 4, 5 (b
 metadata:
   type: project
 ---
+**Rodada 4 encerrada (03/dez/2026), US$ 9,83:** PR #150 mesclada pelo operador (`6aa5528`), #148 fechada, site conferido no ar. A menção à autoria do mascote é informação pública (blogs do autor e do app): o operador disse que não há problema, não apontar de novo.
+Próximos passos:
+- #151 [8.2]: PR #152 em `ff80ae5` (`CHECK_ALL_EXIT=0`), com o lede da home e o rodapé aprovados pelo operador (pt e EN confirmados). Revisor ainda não conferiu esse head. Segurança: último resultado `sem-achados` em `51fd13e`; conferir no PR o veredito do head. Próximo: prechecagem, revisor (conferência, sonnet), merge por `merge-green --pm` ou operador.
+- Em aberto com o operador: citar Supabase/S3/Azure no roadmap; demonstração com achados acessíveis sem login (confirmar se é intencional); texto interno antigo em commits da PR (decisão no merge).
+- Rodada 5 aberta desde 2026-12-03T15:44; parcial US$ 13,49; evento `custo` e linha no `docs/custos.md` só no fechamento.
+- Regras aprendidas: copy se varre em lede, CTA, rodapé e JSON-LD; não escrever no clone enquanto a segurança roda.
+- Há uma pendência de estilo de texto aguardando confirmação do operador, tratada fora deste repositório.
+- Este plano/custos/memória estão no branch `docs/151-escopo-corpo` (sem PR): vão na PR única da #151.
+- O operador pode ligar a compactação automática do PM (README do framework).
 
 Estado em 2026-12-03 (entregável 8):
 
@@ -23,3 +32,70 @@ Estado em 2026-11-15 (fim da rodada 3):
 - Decisões pendentes do operador estão em `docs/operacao.md` ("SaaS nosso", regra do Cursor).
 - Sessão nova: ler o `docs/operacao.md` e o plano do `origin/main`. O modo vale pelo `docs/operacao.md`.
 - Rodadas: 1 = US$ 4,54, 2 = US$ 7,27, 3 = US$ 19,42 (acumulado 31,23; ver `docs/custos.md`; eventos na issue #103). A **rodada 4 começa em 2026-11-15T23:57:50 UTC** (evento `custo` da rodada 3 na #103).
+
+## Rodada 5 em andamento (início 2026-12-03T15:44)
+- PR #152 @ff80ae5: segurança fechou (2 LOW). Próximo: pré-checagem -> revisor-senior (sonnet, texto fixo); se corrigir, LOW na mesma rodada do dev.
+- Depois: merge pelo operador, conferir site, #151, custo da rodada 5.
+
+## Rodada 5 encerrada (03/dez)
+- PR #152 @ce1ef0b: PARADA. Alerta de segurança em rascunho (rótulo advisory-aberto) só o operador decide. Revisor ainda não conferiu o ce1ef0b.
+- Rascunho de revisão PENDING 6175825387 (triagem) a enviar depois da decisão, senão o revisor não publica review.
+- Pendente: texto "It does LGPD inventory" (operador); tarefa de color-contrast; slogan EN confirmado pelo operador.
+- Commit local sem push (para não mudar o head).
+
+## Demonstração pública (03/dez)
+Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencional; não reapontar. 8.4 (#154): link vai como commit local no branch da #152, sem push até a frase da #152 ser escolhida.
+
+## Rodada 6 encerrada (03/dez)
+
+- PR #152 no head `32eb3f5` (origin); commit de memória do fechamento fica local no branch, sem push, para não mudar o SHA revisado.
+- Segurança no SHA: `achados`; novos advisories em rascunho e rótulo `advisory-aberto`. Só o operador decide. O operador já tinha fechado o anterior (GHSA-2q83-945r-w2qx) com justificativa.
+- Próximos passos: operador decide os advisories e tira o rótulo; conferir review PENDING; pré-checagem; revisor (conferência, sonnet, texto fixo; já houve 3 rodadas, `corrigir` = perguntar); merge pelo operador (`merge-green data-boar-site#152`); fecha #151 e #154.
+- Depois: #155 (8.5, autoria) na próxima PR, com a linha no plano; licença e AUTHORS pendentes do operador.
+- Pendente avisar: compactação automática do PM não configurada.
+
+## Pausa por limite de uso (03/dez, rodada 7)
+
+- Operador mandou pausar (limite de 5h). Só retoma com "continue". Nenhum subagente rodando.
+- PR #152, head `32eb3f5` no origin: advisories fechados pelo operador pela interface, com comentários; rótulo `advisory-aberto` removido; pré-checagem "pronto para o revisor".
+- Falta: apagar o review PENDING 6176810216 (operador, ou com "apaga" dele); revisor (conferência, sonnet, texto fixo); merge do operador (`merge-green data-boar-site#152`); fecha #151 e #154; conferir site no ar e o link da demonstração; clone ao main.
+- Commits locais sem push no branch `docs/151-escopo-corpo` (memória, custos, origem dos dados): sobem no próximo push; não empurrar antes do merge sem aceitar nova revisão de segurança.
+- Depois: #155 (8.5 autoria) com linha no plano; violações de color-contrast ainda sem tarefa.
+
+## Rodada 7 em andamento (retomada em 03/dez com "continue")
+
+- 7.x / #151 e #154, PR #152 @32eb3f5 (com o PM): apagar o review PENDING 6176810216 é do operador (ou com "apaga"); pré-checagem; revisor-senior (sonnet, texto fixo de conferência); `corrigir` volta ao operador (já houve 3 rodadas); merge (operador ou `merge-green --pm data-boar-site#152`); conferir #151, #154, site no ar e link da demonstração; clone ao main.
+- Depois: #155 (8.5 autoria) com linha no plano; criar tarefa de color-contrast.
+- Commits locais no branch `docs/151-escopo-corpo` sem push (main é PR-only): não empurrar antes do merge.
+- Revisor em 32eb3f5: `ressalvas` (review 6181405299). Merge espera o sim do operador na #154 (endereço, lugar do link, ambiente pronto). Ressalvas a destinar antes do merge: S10 "It does LGPD inventory" (operador), S11 linha 8.4 (corrigida no commit local), color-contrast (P4), resto da conferência visual, textos antigos nos commits (operador; squash vetado).
+- Formulário r1 enviado ao operador em 03/dez: docs/perguntas-cliente-r1-2026-12-03.pdf (P1 a P5).
+- Memória do revisor: commit 0885a9e só no branch local memoria/revisor-pr152 (conflitou no cherry-pick); levar na próxima PR, não apagar o branch.
+- Rodada 7 encerrada: US$ 3,36; parada no sim do operador (#154). Próximo "continue": rodada nova.
+
+## Rodada 8 em andamento (início 2026-12-03, após o fechamento da 7)
+- Operador avisou: respostas em PDF em docs/. Próximo: ler, registrar em docs/description.md e plano (commit local), aplicar no merge da PR #152 (@32eb3f5, revisor: ressalvas).
+- Sessão passou de 150 mil sem compactar: avisar o operador (README do framework).
+- Respostas r1 registradas (plano 8.5 a 8.7, P4 e P6 abertas). docs/respostas-cliente-r1-2026-12-03.pdf fica SEM commit (repo público; P5 tem detalhe comercial) até o operador decidir.
+- P4: medir color-contrast (páginas e seletores) e levar a lista ao operador; não há lista concreta registrada.
+- Antes do merge da #152 ainda faltam: sim na #154 (endereço, lugar, prontidão), "It does LGPD inventory", textos antigos nos commits.
+- P6 respondida no chat: nome, logos e mascote reservados (8.5). Correção do NOTICE e docs/MASCOT.md é no data-boar, fora deste repo (auditor: só issue, com ok do operador).
+- 8.5: o MASCOT.md do data-boar diz que a fonte canônica da arte atual é este repo (images/), com cópias idênticas em api/static/mascot/ sob BSD-3. A reserva de marca/copyright precisa cobrir images/ aqui e o MASCOT.md/NOTICE lá.
+- 8.5: LICENSING.md do data-boar permite exceção por caminho com aviso próprio (modelo pro/LICENSE) e tem cláusula de não retroatividade; usar o mesmo modelo para images/ aqui e api/static/mascot/ lá.
+- 8.5/marca: data-boar tem docs/COPYRIGHT_AND_TRADEMARK.md (copyright automático; marca registrada exige INPI/USPTO/EUIPO; ele também afirma mascote em BSD-3) e TERMS_OF_USE.md (nada sobre marca). Ler documentos inteiros antes de aconselhar.
+- 8.5/marca: LICENSING_OPEN_CORE_AND_COMMERCIAL.md lido inteiro (rascunho de política): BSD não renuncia marca/trade dress de nome e mascote (linha 21); recomenda registro e TRADEMARK.md. A divergência a corrigir é o copyright da arte concedido em BSD (NOTICE, MASCOT, COPYRIGHT_AND_TRADEMARK).
+- Rodada 8, contexto 530k: próximo passo = issue de marca no data-boar (ordem do operador), comentar #155, fechar rodada (custo) e pedir /clear. #152 segue no sim do operador.
+- Issue de alinhamento aberta no data-boar: https://github.com/DataBoar/data-boar/issues/2457. #155 comentada.
+- Rodada 8 encerrada (US$ 2,41). Próximo "continue": sim do operador na #154 (endereço, lugar, prontidão), "It does LGPD inventory", textos antigos nos commits; P4 medir contraste; PDF respondido sem commit.
+
+## Rodada 9 em andamento (início 2026-12-04T01:35 UTC)
+- Contexto: a sessão já abre perto de 136 mil tokens.
+- #152 @32eb3f5 (revisor: ressalvas): não fazer push dos commits locais agora; subir uma vez, junto com as correções que dependem do operador.
+- P4: criar tarefa 8.8 e issue; medir contraste (qa-senior) e levar a lista ao operador.
+- 8.4 já implementada (#152); designs de 8.5/8.6 esperam a #152 (um agente por branch, main só por PR); 8.7 é trilha rápida.
+
+- 8.9 (#158): FAQ "com senha: não" está errado; evidência e texto proposto na issue; DOCX não usa senha no código v1.8.0. Aguarda o operador (texto; entrar na #152; issue no data-boar).
+- Rodada 9 encerrada. #157 medida (11 regras reprovam; 4 no hero, que o operador manda preservar; linha 9 é defeito de CSS em agende-demonstracao): operador decide ponto a ponto (P4). Pendentes: texto da #158, se entra na #152, issue no data-boar (DOCX/PPTX), sim da #154, "It does LGPD inventory", histórico de commits, PDF respondido. Compactação do PM não configurada.
+
+## Rodada 10 em andamento (início 2026-12-04T01:55)
+- Operador aprovou o texto da #158 e mandou juntar na #152. frontend-dev implementa; depois cyber (SHA novo) e revisor (conferência).
+- DOCX/PPTX com senha: sem issue aberta no data-boar (#828 fechada); o operador cobra o PM de lá, não criar issue.

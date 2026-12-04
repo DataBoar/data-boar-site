@@ -118,7 +118,7 @@
       <div class="step-item">
         <div class="step-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
         <h3>2. Discover</h3>
-        <p>DataBoar scans the environment and helps identify personal and sensitive data using deterministic techniques and smart sampling.</p>
+        <p>DataBoar scans the environment and helps identify personal data, sensitive data, and patterns you configure, using deterministic techniques and smart sampling.</p>
       </div>
       <div class="step-item">
         <div class="step-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.7l8.7 8.7a2 2 0 010 2.8l-7.1 7.1a2 2 0 01-2.8 0l-8.7-8.7V3h9.9z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor" stroke="none"/></svg></div>
@@ -130,6 +130,11 @@
         <h3>4. Generate Evidence</h3>
         <p>Produce executive summaries, technical reports, and structured inputs for records of processing activities, DPIA and RIPD — subject to review and validation by the controller, DPO, or compliance owner.</p>
       </div>
+    </div>
+    <div class="section-head center" style="margin:40px auto 0;max-width:760px">
+      <p>An HR spreadsheet or a patient register often holds more than CPF, CNPJ, email, and phone. DataBoar also flags signs of sensitive categories such as health, religion, political opinion, and biometrics, using ML over a list of terms that ships with the engine and that you extend in your configuration. DL is optional and needs the extra plus your own terms. There is an <a href="https://github.com/DataBoar/data-boar/blob/main/docs/sensitivity_terms_sensitive_categories.example.yaml" rel="noopener noreferrer" target="_blank">example file</a> in the public repository. Whatever shows up is a sign, not legal advice, and needs a person to verify it. The alphanumeric CNPJ, in turn, is an option you switch on, and for now it looks at the format only: check digits are left out.</p>
+      <p style="margin-top:1rem">The scan reaches databases and file systems, as well as APIs, network shares, Power BI, and Dataverse. Some corporate connectors, among them Power BI, Dataverse, on-premises SharePoint, WebDAV, and SMB/NFS, are commercial features, unlocked by license. With compressed-file scanning on, it also reads inside zip, tar, and gz. For 7z, install the extra.</p>
+      <p style="margin-top:1rem">On the immediate roadmap, still in demo/beta, outside the v1.8.0 release, and with no date: delegated-mode reading of OneDrive through Microsoft Graph, already running in our demo; app-only access to SharePoint Online and organizational OneDrive, in development and so far tested only against a simulated Graph; and PostgreSQL-family variants under validation.</p>
     </div>
   </div>
 </section>
@@ -241,7 +246,7 @@
 </div>
 
 <!-- page-updated:begin -->
-<div class="wrap page-updated">Last updated <time datetime="2026-11-22">November 22, 2026</time></div>
+<div class="wrap page-updated">Last updated <time datetime="2026-12-03">December 3, 2026</time></div>
 <!-- page-updated:end -->
 </main>
 
@@ -250,7 +255,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="../images/logo-databoar.png" alt="DataBoar">
-        <p>Forensic, sovereign personal-data discovery, with evidence for compliance work.</p>
+        <p>Forensic discovery of personal and sensitive data, sovereign and with evidence for compliance.</p>
       </div>
       <div class="footer-col">
         <h4>Product</h4>
@@ -259,6 +264,7 @@
         <a href="opensource.html">OpenSource</a>
         <a href="comparacao.html">Compare categories</a>
         <a href="../agende-demonstracao.html">Book a demo</a>
+        <a href="https://apresentacao.dashboard.net.br/en/" rel="noopener noreferrer" target="_blank">View live demo</a>
       </div>
       <div class="footer-col">
         <h4>Resources</h4>

@@ -195,7 +195,7 @@
         "@context": "https://schema.org",
         "@type": "HowTo",
         "name": "How to find where your company’s personal data is without being in IT",
-        "description": "Validate the local demo, point at a working folder, and read the Excel report of findings — technical discovery for the LGPD.",
+        "description": "Validate the local demo, point at a working folder, and read the Excel report of findings: technical discovery for the LGPD and, by configuration, other frameworks and patterns.",
         "step": [
           {
             "@type": "HowToStep",
@@ -282,7 +282,7 @@
             "name": "Does it work with ZIP files and password-protected files?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ZIP files are analyzed from the inside, without you having to unpack folder by folder. Password-protected files cannot have their contents read (that is the password’s job); the report records that reading was blocked, so you know which documents are already locked."
+              "text": "ZIP: yes, the inner contents are analyzed (with compressed-file scanning turned on). Password-protected: yes for PDF, ZIP (ZipCrypto), and 7z (with the compressed-files extra), as long as you provide the correct password in config.yaml. Data Boar does not guess or crack passwords: without the right password, the contents are not read and the report records the block. Password-protected Excel spreadsheets are not supported yet."
             }
           },
           {
@@ -299,6 +299,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. The entry wedge in Brazil is the LGPD (CPF, sensitive data, etc.), but DataBoar is not only for that. The same engine helps discover tax and financial patterns (CNPJ, bank details, etc.) and produce technical evidence aligned with other frameworks — always inventory and triage, not a legal opinion."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I adapt the search to data specific to my organization?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Beyond the factory patterns, the engine accepts your organization’s own patterns and terms, such as a client code or an internal case number. This is done in the configuration."
             }
           },
           {
@@ -375,7 +383,7 @@
         "name": "Data Boar",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Windows, Linux, macOS",
-        "description": "Local-first, open-core scanner for deterministic discovery of personal and sensitive data (LGPD/GDPR/CCPA). Findings and evidence stay in the customer environment.",
+        "description": "Local-first, open-core scanner for deterministic discovery of personal and sensitive data and custom patterns, with LGPD, GDPR, CCPA and other references by configuration. Findings and evidence stay in the customer environment.",
         "url": "https://databoar.com.br/",
         "offers": {
           "@type": "Offer",
