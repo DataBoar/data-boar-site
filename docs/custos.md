@@ -98,3 +98,11 @@ Total estimado: US$ 2,30 desde 2026-12-04T01:35:00 UTC.
 Por agente: qa-senior 1,47 · project-manager 0,78 · sessão sem agente 0,04.
 Por tarefa: 8.8 1,47 · coordenação 0,78 · sem tarefa identificada 0,04.
 - **Entregas:** medição de contraste (#157), FAQ de senha registrado (#158); nada mesclado.
+
+## Rodada 10, desde 2026-12-04T01:55
+
+[evento] tipo: custo · tarefa: - · de: project-manager · para: usuario · ref: 2026-12-04T01:55:00
+Total estimado: US$ 0,17 desde 2026-12-04T01:55:00 UTC.
+Por agente: project-manager 0,15 · cyber-senior 0,02.
+Por tarefa: coordenação 0,15 · 8.2 0,02.
+- **Entregas:** 8.9 na PR #152 (df9cb54), DataBoar/data-boar#2459 aberta e assumida pelo boar-pm (T17.1); nada mesclado.
