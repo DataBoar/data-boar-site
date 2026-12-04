@@ -97,6 +97,8 @@ Ordem do operador (15/nov): escopo por categoria, **sem citar marca**; vale o `.
 | 8.8 | [#157](https://github.com/DataBoar/data-boar-site/issues/157): medir o contraste de cor e levar a lista concreta ao operador (P4); sem mudança no site | qa | Concluído (medição na issue); decisão P4 com o operador |
 | 8.9 | [#158](https://github.com/DataBoar/data-boar-site/issues/158): FAQ corrige a leitura de arquivos com senha (erro apontado pelo operador) | frontend-dev | Concluído (PR #152, 326f414) |
 | 8.10 | [#159](https://github.com/DataBoar/data-boar-site/issues/159): follow-up da #152 (7z no FAQ, plano e custos) | frontend-dev | Implementada no branch; PR espera o ok do escopo |
+| 8.11 | [#146](https://github.com/DataBoar/data-boar-site/issues/146): ganho do pré-filtro Rust isolado como "de 4,69× a 13×" nas regras de claim (entrou no plano por ordem do operador, 04/dez) | frontend-dev | Depende da issue irmã no data-boar |
+| 8.12 | [#147](https://github.com/DataBoar/data-boar-site/issues/147): caso de uso e entrada em verticais/glossário para quem ingere dados de terceiros, em pt-BR e EN (entrou no plano por ordem do operador, 04/dez) | frontend-dev | Depende do texto canônico (DataBoar/data-boar#2443) |
 
 ## Fato registrado em 03/dez (8.2)
 

@@ -6,10 +6,10 @@ metadata:
 ---
 ## Estado atual (04/dez/2026, ler primeiro; o resto é histórico)
 
-- Branch `docs/pos-152`, sem push. PR única pronta para abrir (8.6 #149, 8.7 #156, 8.10 #159 + gestão e memórias). Escopo já mostrado; falta o "pode abrir" do operador ("deixa" foi só sobre manter as linhas de memória).
+- Branch `docs/pos-152`, sem push. PR #160 aberta (8.6 #149, 8.7 #156, 8.10 #159 + gestão e memórias). Escopo já mostrado; falta o "pode abrir" do operador ("deixa" foi só sobre manter as linhas de memória).
 - Antes de abrir: `scripts/check-all.sh` no SHA exato (commits de memória vieram depois do 8e111ee). Depois: pré-checagem, cyber, revisor, merge.
-- Depois de publicar: fechar o painel do agente herdr `ocsite`, apagar o brief temporário e a ref `backup/pre-site-epic`.
-- 8.5 (#155): marca e licença já correm na data-boar#2457; alinhar o texto do site a ela. #146 e #147 fora do plano: perguntar.
+- Depois de publicar: limpar o ambiente do dev externo.
+- 8.5 (#155): marca e licença já correm na data-boar#2457; alinhar o texto do site a ela. #146 e #147 entraram no plano (8.11 e 8.12).
 
 **Rodada 4 encerrada (03/dez/2026), US$ 9,83:** PR #150 mesclada pelo operador (`6aa5528`), #148 fechada, site conferido no ar. A menção à autoria do mascote é informação pública (blogs do autor e do app): o operador disse que não há problema, não apontar de novo.
 Próximos passos:
@@ -119,6 +119,6 @@ Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencio
 - Uma PR épica: 8.5 (#155), 8.6 (#149), 8.7 (#156), 8.10 (#159) + memória/custos; falta trazer o branch local memoria/revisor-pr152.
 - Próximos passos: (1) arquiteto desenha 8.5, 8.6 e P3 (#147); (2) 8.7 e 8.10 trilha rápida; (3) frontend-dev implementa; (4) mostrar escopo, abrir PR, cyber, revisor.
 - contexto-pm 3 (344k): compactação automática não configurada; avisar o operador. #146/#147 sem linha no plano: perguntar ao operador. 8.5: sabatina com o operador (licença de images/ x data-boar#2457 aberta) antes do desenho. Em andamento: rótulos trilha rápida 156/159, 8.10 (parte do PM), arquiteto na 8.6.
-- 04/dez: 8.6 desenhada; 8.6/8.7/8.10 liberadas ao opencode (agente herdr ocsite, painel w1Q:p2, brief no scratchpad, ref backup/pre-site-epic, 4 incrementos, PM commita cada um). Em andamento: incremento 1. Depois: PM confere, commita, próximo incremento; check-all; escopo ao operador; PR; cyber; revisor.
-- 04/dez: opencode concluiu os 4 incrementos (3f53e63, 1215e71, 9365a58 + 8.10), mutações ok. Falta: check-all no SHA, escopo ao operador, PR única, cyber, revisor; levar branch memoria/revisor-pr152; fechar painel ocsite depois de publicar.
-- Rodada 12 encerrada (US$ 10,04). PARADA: mostrar o escopo e esperar o ok do operador para abrir a PR épica (8.6/8.7/8.10, Closes #149 #156 #159). Depois: check-all no SHA, PR pronta, cyber, revisor, merge; fechar painel ocsite e apagar brief e ref backup/pre-site-epic. 8.5: marca/licença já está na data-boar#2457 (Owl -> boar-pm); alinhar o texto do site a ela, não perguntar de novo. #146/#147 fora do plano: perguntar.
+- 04/dez: 8.6 desenhada; 8.6/8.7/8.10 feitas pelo dev externo opencode, um incremento por vez, com commit do PM.
+- 04/dez: opencode concluiu os 4 incrementos e as mutações passaram.
+- Rodada 12 encerrada (US$ 10,04). PARADA: mostrar o escopo e esperar o ok do operador para abrir a PR épica (8.6/8.7/8.10, Closes #149 #156 #159). Depois: check-all no SHA, PR pronta, cyber, revisor, merge; limpar o ambiente do dev externo. 8.5: marca/licença já está na data-boar#2457 (Owl -> boar-pm); alinhar o texto do site a ela, não perguntar de novo. #146/#147 fora do plano: perguntar.
