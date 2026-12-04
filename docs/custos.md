@@ -90,3 +90,11 @@ Estimativas pelos preços da API, medidas por `~/.claude/skills/auditar-projeto/
 - **Por agente:** project-manager 2,41. **Por tarefa:** coordenação 2,41.
 - **Entregas:** respostas r1 registradas, #156, DataBoar/data-boar#2457; nada mesclado.
 - **Atenção:** sessão sem compactação automática.
+
+## Rodada 9, desde 2026-12-04T01:35
+
+[evento] tipo: custo · tarefa: - · de: project-manager · para: usuario · ref: 2026-12-04T01:35:00
+Total estimado: US$ 2,30 desde 2026-12-04T01:35:00 UTC.
+Por agente: qa-senior 1,47 · project-manager 0,78 · sessão sem agente 0,04.
+Por tarefa: 8.8 1,47 · coordenação 0,78 · sem tarefa identificada 0,04.
+- **Entregas:** medição de contraste (#157), FAQ de senha registrado (#158); nada mesclado.
