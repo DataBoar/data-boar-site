@@ -1,0 +1,1 @@
+- [Armadilhas de revisão do site](project_revisao_site.md) — Pages publica o repo inteiro; conferir afirmações no código do produto; review PENDING

@@ -4,6 +4,22 @@ description: Estado do site/índice de wheels (simple/), entregáveis 2, 4, 5 (b
 metadata:
   type: project
 ---
+## Estado atual (04/dez/2026, ler primeiro; o resto é histórico)
+
+- PR #160 (8.6 #149, 8.7 #156, 8.10 #159, gestão e memórias) aberta depois do "pode abrir" do operador no chat; em revisão. 1ª revisão (head 893caf4): corrigir.
+- Rodada 13 em andamento. Correções da 1ª revisão aplicadas e em commit (o opencode enfraqueceu o AntiOverclaim na 1ª entrega; recusado e restaurado: conferir sempre o diff dos testes). Próximos passos:
+  1. Feitos no head ad38948: check-all, push, corpo, pré-checagem, segurança (dois LOW; o do parser de frontmatter procede). Falta a conferência do revisor (sonnet, texto fixo). O LOW entra junto com o que ele apontar; conferir também o artigo pedido no S3 da FAQ.
+  - 04/dez: operador mandou no chat apagar o review PENDING 6183287007 do #160 (só ele; não é permissão permanente). Apagado e registrado no PR.
+  - 04/dez, ordem do operador no chat: "desligue temporariamente o cyber sr por favor, ele fica impedindo progresso com comentarios FP entao mais atrapalha od q ajuda até ser corrigido". Registrar em docs/operacao.md, não chamar a cyber-senior.
+  - Revisor no head ad38948: `ressalvas`. Próximos: (a) destino das sugestões no PR (S7 e S3 completo nas 4 superfícies: corpo pt/EN e JSON-LD pt/EN; LOW1 descartado; S2, redação da skill e vermelho do test: tarefa ou descarte); (b) uma correção só via dev externo, com saída vermelha do S7; (c) check-all, push, corpo da PR (hoje diz S3 aplicado, só em parte), prechecagem, revisor sonnet; (d) merge só por `merge-green --pm` e com a linha `Dev externo:` confirmada pelo operador; (e) escopo da #149: sem registro do "pode abrir" na issue.
+  - Feito: destinos no PR, cyber desligada em operacao.md, correção do dev externo (d89e48f, CHECK_ALL_EXIT=0). Próximo: push, corpo, prechecagem, revisor sonnet; depois operador confirma `Dev externo:` e escopo da #149. Issues no projectAgents: #206 (advisory reaberto), #209 (trava, [2.77]), #210 (aviso de contexto).
+  - Lição para a memória do revisor: no FAQ, conferir o JSON-LD contra o corpo visível em EN.
+  - Fila: 8.11, 8.12 e 8.5 para o arquiteto (sem build); 8.7 e 8.10 estão na PR #160.
+  2. A triagem de segurança deixa review PENDING quando há achado (projectAgents#207, keen-platypus#542): conferir antes de chamar o revisor; apagar só com ordem do operador.
+  3. Operador confirma a linha `Dev externo:` do docs/operacao.md. Merge só por `merge-green --pm`.
+  4. Depois do merge: eventos `merge`, voltar ao main, limpar o ambiente do dev externo, fechar a rodada (custo).
+- 8.5 (#155): marca e licença já correm na data-boar#2457; alinhar o texto do site a ela. #146 e #147 entraram no plano (8.11 e 8.12).
+
 **Rodada 4 encerrada (03/dez/2026), US$ 9,83:** PR #150 mesclada pelo operador (`6aa5528`), #148 fechada, site conferido no ar. A menção à autoria do mascote é informação pública (blogs do autor e do app): o operador disse que não há problema, não apontar de novo.
 Próximos passos:
 - #151 [8.2]: PR #152 em `ff80ae5` (`CHECK_ALL_EXIT=0`), com o lede da home e o rodapé aprovados pelo operador (pt e EN confirmados). Revisor ainda não conferiu esse head. Segurança: último resultado `sem-achados` em `51fd13e`; conferir no PR o veredito do head. Próximo: prechecagem, revisor (conferência, sonnet), merge por `merge-green --pm` ou operador.
@@ -99,3 +115,19 @@ Operador: "é sem login mesmo, é publico!". A demonstração aberta é intencio
 ## Rodada 10 em andamento (início 2026-12-04T01:55)
 - Operador aprovou o texto da #158 e mandou juntar na #152. frontend-dev implementa; depois cyber (SHA novo) e revisor (conferência).
 - DOCX/PPTX com senha: sem issue aberta no data-boar (#828 fechada); o operador cobra o PM de lá, não criar issue.
+- Rodada 10 encerrada. #152 @df9cb54: segurança rodou, há advisory em rascunho (rótulo advisory-aberto) que bloqueia o merge e a pré-checagem; só o operador decide. Revisor ainda não conferiu esse head. EN da 8.9 não lido pelo operador. data-boar#2459 (bug, P0) = T17.1 no boar-pm, primeiro item da próxima PR épica.
+- Operador (03/dez, chat): "para o merge, sim" (#154). Falta: operador fechar GHSA-rqvp e tirar advisory-aberto; prechecagem; revisor (sonnet) no df9cb54; merge-green --pm data-boar-site#152.
+
+- Revisor em df9cb54: pode mesclar com ressalvas (comentário 7398893073). Trava do merge: review PENDING 6181961989 (operador resolve) e revisor republica como review. S15 com o operador. S12-S14 = 8.10 (#159).
+- Rodada 11 encerrada. S15: operador mandou manter e corrigir no produto (avisado boar-pm). merge-green --pm recusou: operador roda `merge-green data-boar-site#152`. Depois do merge: evento merge nas issues, conferir site no ar, voltar ao main, levar commits locais e o branch memoria/revisor-pr152 na próxima PR (8.5 a 8.10).
+- #152 mesclada pelo operador (326f414, 04/dez 02:48 UTC); FAQ conferido no ar. Branch de trabalho do PM: docs/pos-152 (commits locais, sem push, vão na próxima PR junto com memoria/revisor-pr152). Próximo: desenhos de 8.5 (#155) e 8.6 (#149); 8.7 (#156) e 8.10 (#159) trilha rápida; decidir antes uma PR épica só.
+
+## Rodada 12 em andamento (início 2026-12-04T02:43:08)
+- Contexto: a sessão já abre perto de 136 mil tokens (aviso contexto-pm 1).
+- Branch de trabalho: docs/pos-152, no clone, commits locais assinados e sem trailers; sem push antes de mostrar o escopo ao operador (main só por PR).
+- Uma PR épica: 8.5 (#155), 8.6 (#149), 8.7 (#156), 8.10 (#159) + memória/custos; falta trazer o branch local memoria/revisor-pr152.
+- Próximos passos: (1) arquiteto desenha 8.5, 8.6 e P3 (#147); (2) 8.7 e 8.10 trilha rápida; (3) frontend-dev implementa; (4) mostrar escopo, abrir PR, cyber, revisor.
+- contexto-pm 3 (344k): compactação automática não configurada; avisar o operador. #146/#147 sem linha no plano: perguntar ao operador. 8.5: sabatina com o operador (licença de images/ x data-boar#2457 aberta) antes do desenho. Em andamento: rótulos trilha rápida 156/159, 8.10 (parte do PM), arquiteto na 8.6.
+- 04/dez: 8.6 desenhada; 8.6/8.7/8.10 feitas pelo dev externo opencode, um incremento por vez, com commit do PM.
+- 04/dez: opencode concluiu os 4 incrementos e as mutações passaram.
+- Rodada 12 encerrada (US$ 10,04). PARADA: mostrar o escopo e esperar o ok do operador para abrir a PR épica (8.6/8.7/8.10, Closes #149 #156 #159). Depois: check-all no SHA, PR pronta, cyber, revisor, merge; limpar o ambiente do dev externo. 8.5: marca/licença já está na data-boar#2457 (Owl -> boar-pm); alinhar o texto do site a ela, não perguntar de novo. #146/#147 fora do plano: perguntar.
