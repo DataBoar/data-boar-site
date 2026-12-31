@@ -23,10 +23,9 @@ no GH, com título/descrição indicando "correção de segurança valendo `.pos
 conteúdo da vulnerabilidade. Perguntei duas vezes e segue sem resposta — **não criar a issue sem o
 conteúdo real**, não inventar.
 
-**Arquivos não commitados neste clone, achados nesta sessão (não mexidos por mim nem pelo boar-pm):**
-- `project_opencode_dev_externo.md` (+2 linhas, 04/dez)
-- `project_wheelhouse_state.md` (+1 linha, estado PR #160/rodada 13)
-- `docs/respostas-cliente-r1-2026-12-03.pdf` (novo, não rastreado)
-
-Decisão de commitar esses três ainda é do operador; `boar-pm` confirmou que seu escopo é só o repo
-`data-boar` e não tocou neles.
+**Fechado em 31/dez/2026:** os 3 arquivos pendentes (mais a nota desta sessão e o `MEMORY.md`) foram
+commitados e subiram na PR #176, mesclada (merge commit `a4f933f`), com `check-all.sh` verde. O
+Cursor Security Agent apontou medium/information-disclosure no `docs/respostas-cliente-r1-2026-12-03.pdf`
+(revela o domínio `dashboard.net.br` do dashboard de produção atual); o operador confirmou manter o
+conteúdo como está — não é sigilo, serve de rastro pra SEO/divulgação. GitLab sincronizado, clone
+local atualizado para `main` e branch da tarefa apagada.
