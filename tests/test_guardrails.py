@@ -1168,6 +1168,30 @@ class CategoryComparison(unittest.TestCase):
             )
 
 
+def _skill_problems(entry, txt):
+    """Problems of a SKILL.md frontmatter (D8.6-1, D8.13); [] when it is valid."""
+    if not txt.startswith("---"):
+        return [f"skill {entry}: frontmatter '---' inicial ausente"]
+    frontmatter_end = txt.find("\n---", 3)
+    if frontmatter_end == -1:
+        return [f"skill {entry}: frontmatter não tem linha de fechamento '---'"]
+    fm = txt[:frontmatter_end]
+    problems = []
+    m_name = re.search(r"(?m)^name:[ \t]*(.+)$", fm)
+    if m_name is None:
+        problems.append(f"skill {entry}: campo 'name' ausente no frontmatter")
+    else:
+        name_val = m_name.group(1).strip().strip('"').strip("'")
+        if name_val != entry:
+            problems.append(f"skill {entry}: name={name_val!r} != dir name")
+    m_desc = re.search(r"(?m)^description:[ \t]*(.+)$", fm)
+    if m_desc is None:
+        problems.append(f"skill {entry}: campo 'description' ausente no frontmatter")
+    elif not m_desc.group(1).strip().strip('"').strip("'"):
+        problems.append(f"skill {entry}: description vazia")
+    return problems
+
+
 class AgentSkills(unittest.TestCase):
     """D8.6-1..D8.6-5: skill structure and operar-site content guards.
 
@@ -1191,32 +1215,38 @@ class AgentSkills(unittest.TestCase):
             self.assertTrue(
                 os.path.isfile(skill_md), f"skill {entry}: SKILL.md ausente"
             )
-            txt = _read(skill_md)
-            self.assertTrue(
-                txt.startswith("---"), f"skill {entry}: frontmatter '---' inicial ausente"
-            )
-            # extract name (only within frontmatter block: between first two --- lines)
-            frontmatter_end = txt.find("\n---", 3)
-            if frontmatter_end == -1:
-                self.fail(f"skill {entry}: frontmatter não tem linha de fechamento '---'")
-            fm = txt[:frontmatter_end]
-            m_name = re.search(r"(?m)^name:[ \t]*(.+)$", fm)
-            if m_name is None:
-                self.fail(f"skill {entry}: campo 'name' ausente no frontmatter")
-            name_val = m_name.group(1).strip().strip('"').strip("'")
-            self.assertEqual(
-                name_val,
-                entry,
-                f"skill {entry}: name={name_val!r} != dir name",
-            )
-            # description non-empty (only within frontmatter)
-            m_desc = re.search(r"(?m)^description:[ \t]*(.+)$", fm)
-            if m_desc is None:
-                self.fail(f"skill {entry}: campo 'description' ausente no frontmatter")
-            desc_val = m_desc.group(1).strip().strip('"').strip("'")
-            self.assertTrue(
-                desc_val, f"skill {entry}: description vazia"
-            )
+            self.assertEqual(_skill_problems(entry, _read(skill_md)), [])
+
+    def test_D8_13_rejects_broken_frontmatter(self):
+        """D8.13-1..3: an empty block description and an unclosed frontmatter are caught."""
+        cases = {
+            "D8.13-1 bloco > vazio": ("---\nname: x\ndescription: >\n---\n\ncorpo\n", "description vazia"),
+            "D8.13-1 bloco |- vazio": ("---\nname: x\ndescription: |-\nmetadata: y\n---\n", "description vazia"),
+            "D8.13-1 bloco > so com espacos": ("---\nname: x\ndescription: >\n   \n---\n", "description vazia"),
+            "D8.13-2 sem fechamento, regua no corpo": (
+                "---\nname: x\ndescription: d\n\n# Titulo\n\ntexto\n\n---\n\nmais\n", "fechamento"),
+            "D8.13-2 fechamento com quatro tracos": ("---\nname: x\ndescription: d\n----\ncorpo\n", "fechamento"),
+            "D8.13-3 sem fechamento nenhum": ("---\nname: x\ndescription: d\n", "fechamento"),
+            "D8.13-3 sem abertura": ("name: x\ndescription: d\n---\n", "inicial ausente"),
+            "D8.13-3 description ausente": ("---\nname: x\n---\n", "'description' ausente"),
+            "D8.13-3 description entre aspas vazia": ('---\nname: x\ndescription: ""\n---\n', "description vazia"),
+            "D8.13-3 name de outra pasta": ("---\nname: y\ndescription: d\n---\n", "!= dir name"),
+        }
+        for label, (txt, want) in cases.items():
+            with self.subTest(label):
+                self.assertIn(want, " | ".join(_skill_problems("x", txt)))
+
+    def test_D8_13_accepts_valid_frontmatter(self):
+        """D8.13-4: the valid forms keep passing, a rule (---) in the body included."""
+        cases = {
+            "uma linha": "---\nname: x\ndescription: d\n---\n\ncorpo\n\n---\n\nmais\n",
+            "aspas e metadata": '---\nname: "x"\ndescription: "d: e"\nmetadata:\n  version: 1.0.0\n---\n',
+            "bloco > com texto": "---\nname: x\ndescription: >\n  linha um\n  linha dois\n---\n",
+            "bloco |- com texto": "---\nname: x\ndescription: |-\n  linha um\n---\n",
+        }
+        for label, txt in cases.items():
+            with self.subTest(label):
+                self.assertEqual(_skill_problems("x", txt), [])
 
     def test_D8_6_2_claude_skills_symlinks(self):
         """D8.6-2: .claude/skills mirrors .agents/skills as symlinks to ../../.agents/skills/<name>."""
