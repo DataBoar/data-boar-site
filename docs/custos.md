@@ -19,7 +19,8 @@ Estimativas pelos preços da API, medidas por `~/.claude/skills/auditar-projeto/
 | 10 | 2026-12-04T01:55 | 0,17 | nada; 8.9 na #152 |
 | 11 | 2026-12-04T02:15 | 3,11 | nada na rodada; #152 mesclada pelo operador às 02:48 |
 | 12 | 2026-12-04T02:43 | 10,04 | nada; 8.6, 8.7 e 8.10 prontas no branch, PR espera o operador |
-| **Acumulado** | | **84,40** | |
+| 13 | 2026-12-04T03:31 | 17,17 | PR #182 |
+| **Acumulado** | | **101,57** | |
 
 ## Rodada 1, desde 2026-11-13T18:08
 
@@ -126,3 +127,9 @@ Estimativas pelos preços da API, medidas por `~/.claude/skills/auditar-projeto/
 - Por tarefa: coordenação 8,65 · 8.6 1,31 · sem tarefa identificada 0,08.
 - **Entregas:** 8.6, 8.7 e 8.10 pelo opencode; check-all verde; nada mesclado.
 - **Atenção:** sessão longa do PM; opencode precisou de correções no D8.6-5 e no painel EN do FAQ.
+
+## Rodada 13, desde 2026-12-04T03:31
+
+- Total estimado: US$ 17,17 (dois eventos na #103: 17,12 e 0,05). Modelos sem preço na tabela ficam fora.
+- Por agente: project-manager 13,48 · revisor-senior 3,26 · sessão sem agente 0,05.
+- **Entregas:** PR #182 mesclada (9.1, 9.2; parciais de 9.3, 8.5 e 8.13).

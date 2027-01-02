@@ -6,7 +6,8 @@ metadata:
 ---
 ## Estado atual (01/jan/2027, ler primeiro; o resto é histórico)
 
-- PR #182 (entregável 9 e parte de 8.5/8.13): correção de fatos aplicada pelo opencode; falta revisor e `merge-green --pm`. Depois: eventos `merge`, voltar ao `main`, apagar `backup/pre-182-fix`, custo da rodada.
+- PR #182 mesclada pelo operador em 02/jan (cabbb91); #166 e #181 fechadas. Texto de object storage é do operador: sem datas nem versões, com alguns exemplos (nem zero, nem lista completa). S8 ("compatíveis com S3") não foi aplicada.
+- Sobras S7 da revisão (próxima PR de código): newline final em AUTHORS e READMEs; bloco "5)" antes do "4)" em scripts/check-all.sh.
 - Próximas: sobras de #164, #161 e #155; 9.1 ganha MinIO quando a data-boar#2730 for mesclada; #162–#180 fora do plano esperam o operador.
 - v1.8.1.post2 existe (31/dez). Conferir claim de produto no CHANGELOG/tag antes de publicar.
 

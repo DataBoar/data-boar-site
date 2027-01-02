@@ -15,6 +15,7 @@ metadata:
 - A triagem de segurança pode deixar um review `PENDING` no PR, e aí `gh pr review` falha (repetiu-se em duas rodadas do #152). Não enviar nem apagar rascunho alheio: publicar como comentário e avisar quem chamou.
 - Na conferência, o mesmo PR pode ter ganho tarefa nova (no #152 entrou a #154): ler o diff inteiro desde o último head e a issue nova. Condição "antes de publicar" da issue sem registro vai na primeira linha de "Em aberto", porque `ressalvas` libera o merge pelo PM.
 - No FAQ, conferir também o JSON-LD (`head.en.json`) contra o corpo visível em EN: no #160 a correção entrou só no JSON-LD.
+- Reescrita em linguagem simples derruba o qualificador que limita a promessa (no #182, "API S3"): conferir o escopo contra os drivers do produto (`connectors/object_storage_driver.py`; `gcs` em `NOT_AVAILABLE_YET`) e se a descrição do PR não ficou citando o texto antigo.
 
 **Why:** achados da revisão do PR #152.
 

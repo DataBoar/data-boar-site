@@ -11,7 +11,7 @@ Proteção do main: ruleset `main-branch-protection` ativo (conferido em 01/jan/
 
 ## Estado (01/jan/2027)
 
-- Mescladas desde 04/dez: #160, #167, #176, #177, #178. Aberta: #182.
+- Mescladas desde 04/dez: #160, #167, #176, #177, #178, #182 (em 02/jan/2027).
 - Produto: linha pública v1.8.1, build recomendado v1.8.1.post2 (31/dez); a 1.8.1.post3 está na data-boar#2730, aberta.
 
 ## Regras vigentes
