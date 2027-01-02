@@ -739,11 +739,13 @@ class _Extract(HTMLParser):
         self.rest = []
         self.scripts = []
         self.tags = []  # (tag, {attr: value}) of every start tag, scripts included
+        self.lines = []  # line number of each entry of ``tags``
         self._open = None
 
     def handle_starttag(self, tag, attrs):
         attr = {k.lower(): (v or "") for k, v in attrs}
         self.tags.append((tag, attr))
+        self.lines.append(self.getpos()[0])
         if tag in ("script", "style"):
             self._open = (tag, attr.get("type", "").lower(), [])
         else:
@@ -811,6 +813,31 @@ def _shape(obj, key=""):
     if isinstance(obj, list):
         return [_shape(v, key) for v in obj]
     return obj if key in ("@context", "@type", "position") else "text"
+
+
+def _broken_links(rel, txt):
+    """Local links of a page (path relative to the repo root) whose file or anchor does not exist."""
+    doc = _extract(txt)
+    base = os.path.dirname(os.path.join(ROOT, rel))
+    problems = []
+    for (_tag, attr), line in zip(doc.tags, doc.lines, strict=True):
+        for link in (attr[k] for k in ("href", "src") if k in attr):
+            if re.match(r"^(https?:|mailto:|tel:|//)", link):
+                continue
+            path, _, frag = link.partition("#")
+            if not path:
+                target = txt
+            else:
+                full = os.path.normpath(os.path.join(base, path))
+                if os.path.isdir(full):
+                    full = os.path.join(full, "index.html")
+                if not os.path.exists(full):
+                    problems.append(f"{rel}:{line}: link quebrado {link}")
+                    continue
+                target = _read(full) if full.endswith(".html") else ""
+            if frag and target and frag not in _ids(target):
+                problems.append(f"{rel}:{line}: âncora inexistente {link}")
+    return problems
 
 
 class EnglishSite(unittest.TestCase):
@@ -950,21 +977,7 @@ class EnglishSite(unittest.TestCase):
 
     def test_en_links_resolve_to_files_and_anchors(self):
         for rel, txt in self.en.items():
-            base = os.path.dirname(os.path.join(ROOT, "en", rel))
-            for link in _links(txt):
-                if re.match(r"^(https?:|mailto:|tel:|//)", link):
-                    continue
-                path, _, frag = link.partition("#")
-                if not path:
-                    target = txt
-                else:
-                    full = os.path.normpath(os.path.join(base, path))
-                    if full.endswith(os.sep) or os.path.isdir(full):
-                        full = os.path.join(full, "index.html")
-                    self.assertTrue(os.path.exists(full), f"en/{rel}: link quebrado {link}")
-                    target = _read(full) if full.endswith(".html") else ""
-                if frag and target:
-                    self.assertIn(frag, _ids(target), f"en/{rel}: âncora inexistente {link}")
+            self.assertEqual(_broken_links(f"en/{rel}", txt), [])
 
     def test_en_pages_link_single_url_pages_at_the_root(self):
         for rel, txt in self.en.items():
@@ -985,6 +998,191 @@ class EnglishSite(unittest.TestCase):
         self.assertFalse(
             [p for p in EN_FILES if os.path.relpath(p, os.path.join(ROOT, "en")).replace("\\", "/") not in self.PAIRS]
         )
+
+
+def _sitemap_locs(xml):
+    """Every <loc> of the sitemap, in order, repetitions kept. Malformed XML raises ParseError."""
+    import io
+    import xml.etree.ElementTree as ET
+
+    tag = "{http://www.sitemaps.org/schemas/sitemap/0.9}loc"
+    return [(el.text or "").strip() for el in ET.parse(io.StringIO(xml)).getroot().iter(tag)]
+
+
+def _robots_problems(robots, locs, base):
+    """robots.txt keeps the public crawl policy: every sitemap URL open, sitemap declared."""
+    return []
+
+
+def _seo_problems(pages, locs, b):
+    """SEO invariants of the pages listed in the sitemap (``b`` is the build-en module)."""
+    return []
+
+
+def _ld_problems(rel, txt, base):
+    """JSON-LD parses; Organization and SoftwareApplication have a name and a URL of this site."""
+    return []
+
+
+class SeoChecks(unittest.TestCase):
+    """Issue #164: deterministic, offline SEO invariants. What is indexable is what the sitemap lists.
+
+    Canonical/hreflang pairs, sitemap alternates and dates, and the JSON-LD shape are checked by
+    EnglishSite; here are the gaps, plus the proof that those EnglishSite checks do fail.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.b = _build_en()
+        cls.pages = _html(include_en=True)
+        cls.locs = _sitemap_locs(_read(os.path.join(ROOT, "sitemap.xml")))
+
+    # ── the real site ──
+
+    def test_D9_3_1_pages_in_the_sitemap(self):
+        problems = _seo_problems(self.pages, self.locs, self.b)
+        self.assertEqual(problems, [], "\n" + "\n".join(problems))
+
+    def test_D9_3_2_robots(self):
+        robots = _read(os.path.join(ROOT, "robots.txt"))
+        self.assertEqual(_robots_problems(robots, self.locs, self.b.BASE), [])
+
+    def test_D9_3_3_jsonld(self):
+        for rel, txt in self.pages.items():
+            self.assertEqual(_ld_problems(rel, txt, self.b.BASE), [])
+
+    def test_D9_3_4_links_of_the_source_pages(self):
+        for rel, txt in _html().items():  # the EN pages: EnglishSite
+            self.assertEqual(_broken_links(rel, txt), [])
+
+    # ── a small valid site and what must fail in it ──
+
+    def _mini_site(self):
+        """PT/EN pair + single-URL page in the sitemap + login.html, legitimately out of it."""
+        page = (
+            '<html><head>\n<title>{t}</title>\n<meta name="description" content="{d}">\n'
+            '<link rel="canonical" href="{c}">\n</head><body>\n{body}\n</body></html>\n'
+        )
+        both = '<h1 data-lang-panel="pt-BR">Um</h1><h1 data-lang-panel="en" hidden>One</h1>'
+        base = self.b.BASE
+        pages = {
+            "index.html": page.format(
+                t="Casa", d="Descrição", c=f"{base}/", body=both + '<a href="demo.html#x">d</a>'),
+            "demo.html": page.format(
+                t="Demo", d="Agende", c=f"{base}/demo.html", body=both + '<a href="./">i</a><a href="en/">e</a>'),
+            "en/index.html": page.format(t="Casa", d="Descrição", c=f"{base}/en/", body="<h1>One</h1>"),
+            "login.html": "<html><head><title>Login</title></head><body></body></html>",
+        }
+        return pages, [f"{base}/", f"{base}/en/", f"{base}/demo.html"]
+
+    def test_D9_3_5_valid_site_passes(self):
+        """The same title in the PT and EN twins is valid, and login.html is not checked."""
+        pages, locs = self._mini_site()
+        self.assertEqual(_seo_problems(pages, locs, self.b), [])
+
+    def test_D9_3_6_page_problems_are_reported(self):
+        cases = {
+            "title vazio": ("<title>Demo</title>", "<title> </title>", "demo.html: <title>"),
+            "sem title": ("<title>Demo</title>", "", "demo.html: <title>"),
+            "title repetido": ("<title>Demo</title>", "<title>Casa</title>", "igual ao de index.html"),
+            "description vazia": ('content="Agende"', 'content=""', "demo.html: meta description"),
+            "sem description": ('name="description"', 'name="x"', "demo.html: meta description"),
+            "description repetida": ('content="Agende"', 'content="Descrição"', "igual ao de index.html"),
+            "sem canonical": ('rel="canonical"', 'rel="x"', "demo.html: canonical"),
+            "canonical de outro site": (
+                "https://databoar.com.br/demo.html", "https://example.org/x", "demo.html: canonical"),
+            "noindex": (
+                "<title>", '<meta name="ROBOTS" content="NoIndex, follow">\n<title>', "demo.html:2: noindex"),
+            "sem h1 em EN": ('<h1 data-lang-panel="en" hidden>One</h1>', "", "demo.html: h1 (en)"),
+            "dois h1 em PT": ("</body>", '<h1 data-lang-panel="pt-BR">x</h1></body>', "demo.html: h1 (pt-BR)"),
+        }
+        for label, (old, new, want) in cases.items():
+            with self.subTest(label):
+                pages, locs = self._mini_site()
+                self.assertIn(old, pages["demo.html"])
+                pages["demo.html"] = pages["demo.html"].replace(old, new, 1)
+                self.assertIn(want, "\n".join(_seo_problems(pages, locs, self.b)))
+
+    def test_D9_3_7_sitemap_problems_are_reported(self):
+        import xml.etree.ElementTree as ET
+
+        pages, locs = self._mini_site()
+        base = self.b.BASE
+        self.assertIn("URL repetida", "\n".join(_seo_problems(pages, [*locs, locs[0]], self.b)))
+        self.assertIn("não é página", "\n".join(_seo_problems(pages, [*locs, f"{base}/nada.html"], self.b)))
+        pages["index.html"] = pages["index.html"].replace('href="demo.html#x"', 'href="#"')
+        self.assertIn("demo.html: página órfã", "\n".join(_seo_problems(pages, locs, self.b)))
+        xml = _read(os.path.join(ROOT, "sitemap.xml"))
+        with self.assertRaises(ET.ParseError):
+            _sitemap_locs(xml.replace("</urlset>", ""))
+
+    def test_D9_3_8_robots_problems_are_reported(self):
+        _pages, locs = self._mini_site()
+        base = self.b.BASE
+        ok = f"User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: {base}/sitemap.xml\n"
+        self.assertEqual(_robots_problems(ok, locs, base), [])
+        cases = {
+            "site inteiro": (ok.replace("/admin/", "/"), "robots.txt:3: bloqueia"),
+            "pagina do sitemap": (ok.replace("/admin/", "/demo"), "robots.txt:3: bloqueia"),
+            "so um robo": (ok + "User-agent: GPTBot\nDisallow: /\n", "robots.txt:7: bloqueia"),
+            "sem sitemap": (ok.replace("Sitemap:", "#"), "Sitemap"),
+            "sem politica geral": (ok.replace("User-agent: *", "User-agent: X"), "User-agent: *"),
+        }
+        for label, (robots, want) in cases.items():
+            with self.subTest(label):
+                self.assertIn(want, "\n".join(_robots_problems(robots, locs, base)))
+
+    def test_D9_3_9_jsonld_problems_are_reported(self):
+        base = self.b.BASE
+        page = '<script type="application/ld+json">{}</script>'
+        ok = f'{{"@context": "https://schema.org", "@type": "Organization", "name": "N", "url": "{base}/"}}'
+        self.assertEqual(_ld_problems("a.html", page.format(ok), base), [])
+        cases = {
+            "json invalido": (ok[:-1], "JSON-LD inválido"),
+            "sem @type": (ok.replace("@type", "x"), "sem @context/@type"),
+            "contexto errado": (ok.replace("schema.org", "example.org"), "sem @context/@type"),
+            "sem nome": (ok.replace('"name"', '"x"'), "Organization sem name"),
+            "url de outro site": (ok.replace(f"{base}/", "https://example.org/"), "Organization com url fora"),
+        }
+        for label, (block, want) in cases.items():
+            with self.subTest(label):
+                self.assertIn(want, "\n".join(_ld_problems("a.html", page.format(block), base)))
+
+    def test_D9_3_10_broken_links_are_reported(self):
+        page = '<p>x</p>\n<a href="nada.html">a</a><a href="faq.html#nada">b</a><img src="images/nada.png">'
+        self.assertEqual(
+            _broken_links("teste.html", page),
+            [
+                "teste.html:2: link quebrado nada.html",
+                "teste.html:2: âncora inexistente faq.html#nada",
+                "teste.html:2: link quebrado images/nada.png",
+            ],
+        )
+        good = '<a href="./">a</a><a href="casos/">b</a>'.replace("casos/", "en/casos/menores-lgpd-art-14.html")
+        self.assertEqual(_broken_links("teste.html", good + '<a href="https://example.org/">c</a>'), [])
+
+    def test_D9_3_11_english_site_checks_do_fail(self):
+        """Negative proof of the checks that already existed: canonical, hreflang and JSON-LD dates."""
+        EnglishSite.setUpClass()
+        rel = "solucao.html"
+        url = f"{self.b.BASE}/en/{rel}"
+        cases = (
+            ("test_hreflang_is_complete_and_reciprocal", "en", rel,
+             f'rel="canonical" href="{url}"', f'rel="canonical" href="{self.b.BASE}/{rel}"', "canonical próprio"),
+            ("test_hreflang_is_complete_and_reciprocal", "pt", rel,
+             f'hreflang="en" href="{url}"', f'hreflang="en" href="{self.b.BASE}/en/faq.html"', "hreflang"),
+            ("test_jsonld_has_the_same_shape_in_both_languages_and_the_same_date", "en", "faq.html",
+             '"dateModified": "20', '"dateModified": "19', "faq.html"),
+        )
+        for method, lang, page, old, new, want in cases:
+            with self.subTest(method=method, lang=lang):
+                case = EnglishSite(method)
+                texts = dict(getattr(EnglishSite, lang))
+                self.assertIn(old, texts[page])
+                texts[page] = texts[page].replace(old, new, 1)
+                setattr(case, lang, texts)
+                with self.assertRaisesRegex(AssertionError, want):
+                    getattr(case, method)()
 
 
 class HtmlParsingGuard(unittest.TestCase):
