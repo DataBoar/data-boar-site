@@ -1,4 +1,4 @@
-- [Estado do wheelhouse e do plano](project_wheelhouse_state.md) — 04/dez: PR #160 em correção (rodada 13); próximos passos no topo
+- [Estado do wheelhouse e do plano](project_wheelhouse_state.md) — 01/jan: PR #182 aguardando revisor; próximos passos no topo
 - [Regras de trabalho do operador](feedback_site_workflow.md) — PR pronta + vai, main só por PR, index-url exclusivo, sem trailers, sem regex em HTML, limpar só as minhas branches
 - [Armadilhas de infra](reference_infra_gotchas.md) — Cloudflare 403 no urllib, `~` vira `.`, issue de registro #103
 - [Demo do Graph: dados sintéticos](project_demo_dados_sinteticos.md) — conta real, nenhum dado pessoal verdadeiro
