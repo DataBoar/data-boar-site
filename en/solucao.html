@@ -135,7 +135,7 @@
       <p>An HR spreadsheet or a patient register often holds more than CPF, CNPJ, email, and phone. DataBoar also flags signs of sensitive categories such as health, religion, political opinion, and biometrics, using ML over a list of terms that ships with the engine and that you extend in your configuration. DL is optional and needs the extra plus your own terms. There is an <a href="https://github.com/DataBoar/data-boar/blob/main/docs/sensitivity_terms_sensitive_categories.example.yaml" rel="noopener noreferrer" target="_blank">example file</a> in the public repository. Whatever shows up is a sign, not legal advice, and needs a person to verify it. The alphanumeric CNPJ, in turn, is an option you switch on, and for now it looks at the format only: check digits are left out.</p>
       <p style="margin-top:1rem">The scan reaches databases and file systems, as well as APIs, network shares, Power BI, and Dataverse. Some corporate connectors, among them Power BI, Dataverse, on-premises SharePoint, WebDAV, and SMB/NFS, are commercial features, unlocked by license. With compressed-file scanning on, it also reads inside zip, tar, and gz. For 7z, install the extra.</p>
       <p style="margin-top:1rem">On the immediate roadmap, still in demo/beta, outside the v1.8.1 release, and with no date: delegated-mode reading of OneDrive through Microsoft Graph, already running in our demo; app-only access to SharePoint Online and organizational OneDrive, in development and so far tested only against a simulated Graph; and PostgreSQL-family variants under validation.</p>
-      <p style="margin-top:1rem"><strong>Object storage, what has been proven:</strong> Amazon S3 (real service, 2026-11-25), Azure Blob Storage with container SAS (real service, 2026-11-25), SeaweedFS 4.54 (Podman, TLS, 2026-11-20) and JuiceFS ce-v1.4.2 (S3 gateway, Podman, plaintext HTTP on loopback, 2026-12-12, synthetic CSV). MinIO and Cloudflare R2: API-compatible by design (S3), no published proof yet.</p>
+      <p style="margin-top:1rem">We've tested reading data from several object storage services: Amazon S3 buckets, Azure Blob Storage with container SAS, SeaweedFS and JuiceFS. Other similar services, local or cloud, such as MinIO or Cloudflare R2, will probably work too, but the list is long and we haven't tried them all. Test yours before you count on it. If you run into trouble, get in touch: we'll help as soon as we can, with the configuration or with a change to the system if it takes one.</p>
     </div>
   </div>
 </section>
@@ -247,7 +247,7 @@
 </div>
 
 <!-- page-updated:begin -->
-<div class="wrap page-updated">Last updated <time datetime="2027-01-01">January 1, 2027</time></div>
+<div class="wrap page-updated">Last updated <time datetime="2027-01-02">January 2, 2027</time></div>
 <!-- page-updated:end -->
 </main>
 
