@@ -4,7 +4,13 @@ description: Estado do site/índice de wheels (simple/), entregáveis 2, 4, 5 (b
 metadata:
   type: project
 ---
-## Estado atual (04/dez/2026, ler primeiro; o resto é histórico)
+## Estado atual (01/jan/2027, ler primeiro; o resto é histórico)
+
+- PR #182 (entregável 9 e parte de 8.5/8.13): correção de fatos aplicada pelo opencode; falta revisor e `merge-green --pm`. Depois: eventos `merge`, voltar ao `main`, apagar `backup/pre-182-fix`, custo da rodada.
+- Próximas: sobras de #164, #161 e #155; 9.1 ganha MinIO quando a data-boar#2730 for mesclada; #162–#180 fora do plano esperam o operador.
+- v1.8.1.post2 existe (31/dez). Conferir claim de produto no CHANGELOG/tag antes de publicar.
+
+## Histórico até 04/dez
 
 - **Último estado:** PR #160 em `29d24be`, revisor `ressalvas`, não mesclada. Espera o operador: `Dev externo:`; texto da linha `Segurança:` (repo público); escopo da #149. Depois: `merge-green --pm data-boar-site#160` (rótulo `cyber-achados` pode travar), eventos `merge`, linha da 8.13 (#161) no plano, desenhos 8.11/8.12/8.5, lição na memória do revisor (linha de controle do operacao.md: comparar com origin/main), limpar o dev externo, custo da rodada 13. As linhas abaixo desta seção sobre a rodada 13 são anteriores.
 - PR #160 (8.6 #149, 8.7 #156, 8.10 #159, gestão e memórias) aberta depois do "pode abrir" do operador no chat; em revisão. 1ª revisão (head 893caf4): corrigir.

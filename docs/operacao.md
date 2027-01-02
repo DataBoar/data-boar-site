@@ -7,6 +7,13 @@ Pausa: não
 Contexto do PM: aviso=300000 passo=60000 janela=400000 (pedido do operador, 04/dez/2026; a trava ainda não lê esta linha, projectAgents#210: um aviso `[contexto-pm]` abaixo de 300 mil reais é só repetir o comando; anotar a memória a partir de 300 mil e de novo a cada 60 mil)
 Segurança: modo=desligado (ordem do operador, 04/dez/2026, no chat: "desligue temporariamente o cyber sr por favor, ele fica impedindo progresso com comentarios FP entao mais atrapalha od q ajuda até ser corrigido"; temporário, só o operador religa)
 
+Proteção do main: ruleset `main-branch-protection` ativo (conferido em 01/jan/2027); o `main` só anda por PR, também para plano e memória.
+
+## Estado (01/jan/2027)
+
+- Mescladas desde 04/dez: #160, #167, #176, #177, #178. Aberta: #182.
+- Produto: linha pública v1.8.1, build recomendado v1.8.1.post2 (31/dez); a 1.8.1.post3 está na data-boar#2730, aberta.
+
 ## Regras vigentes
 
 - **Merge (ordem do operador, 03/dez/2026):** no modo autônomo o PM pode mesclar, somente com `merge-green --pm data-boar-site#<n>` (uma PR por chamada, merge commit), quando o veredito do revisor cobrir o head atual e o wrapper aprovar todas as condições dele. Nunca squash, nunca `--auto`, nunca `gh pr merge` direto, nunca `--admin`. Se o wrapper recusar, ou no modo supervisionado, quem mescla é o operador. Agentes abrem a PR e entregam o veredito.
@@ -21,7 +28,8 @@ Segurança: modo=desligado (ordem do operador, 04/dez/2026, no chat: "desligue t
 
 | Assunto | Situação |
 | --- | --- |
-| "SaaS nosso" em `opensource.html` | Está no roadmap, em construção. Manter ou escrever "em construção" |
+| Issues fora do plano (#162, #163, #165, #168–#175, #179, #180) | Dizer quais entram e em que ordem |
+| Contraste de cor (P4, medição na #157) | Decidir se muda algo |
 | Regra do Cursor `execution-priority-and-pr-batching.mdc` | Commit assinado local, nunca publicado. Publicar por PR ou descartar |
 
 Registro: em 13/nov/2026 o operador mandou o PM criar a Release `wheelhouse-haiku-2026-11-04` (exceção pontual à regra de que o upload de Release é do operador) e, depois de a #101 mesclar e o `simple/` no ar ser conferido, remover a Release e a tag `wheelhouse-haiko-2026-11-04`. Decisão do operador (13/nov/2026): os wheels do Haiku ficam na Release, com o passo manual documentado, sem hospedar no Pages.
