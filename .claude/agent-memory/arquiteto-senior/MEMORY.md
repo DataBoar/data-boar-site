@@ -1,1 +1,2 @@
 - [Base ausente e onde ficam as decisões](project_base_ausente.md) — sem arquitetura.md/decisoes.md; ADRs em docs/adr; guardrails aditivos em test_guardrails.py
+- [Desenho com patch e armadilhas do SEO](project_desenho_com_patch.md) — dev externo fraco: blocos por awk e git apply, provados por replay
