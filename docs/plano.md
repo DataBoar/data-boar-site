@@ -24,7 +24,7 @@ Fora dos entregáveis, já no `main`: `llms.txt` (PR #167, 25/dez), SEO/FAQ (PR 
 | --- | --- | --- | --- |
 | 9.1 | [#166](https://github.com/DataBoar/data-boar-site/issues/166): object storage e provas publicadas em `solucao.html` (pt e EN). MinIO entra como provado só depois do merge da data-boar#2730 | dev externo | Feito (PR #182) |
 | 9.2 | [#181](https://github.com/DataBoar/data-boar-site/issues/181): `README.md` e `README.pt_BR.md` | dev externo | Feito (PR #182) |
-| 9.3 | [#164](https://github.com/DataBoar/data-boar-site/issues/164): checagens determinísticas de SEO no `check-all` | dev externo | Parcial, mesclado na PR #182 (title, description, canonical e hreflang na raiz e em `en/`); faltam inventário, `casos/`, testes negativos e documentação |
+| 9.3 | [#164](https://github.com/DataBoar/data-boar-site/issues/164): checagens determinísticas de SEO no `check-all` | dev externo | Implementada no branch `epic/quality-gates-9.3-8.13`; em revisão |
 
 Issues abertas **fora do plano** (entram só por decisão do operador): #162, #163, #165, #168–#175, #179 e #180.
 
@@ -112,7 +112,7 @@ Ordem do operador (15/nov): escopo por categoria, **sem citar marca**; vale o `.
 | 8.10 | [#159](https://github.com/DataBoar/data-boar-site/issues/159): follow-up da #152 (7z no FAQ, plano e custos) | frontend-dev | Concluído (PR #160) |
 | 8.11 | [#146](https://github.com/DataBoar/data-boar-site/issues/146): ganho do pré-filtro Rust isolado como "de 4,69× a 13×" nas regras de claim (entrou no plano por ordem do operador, 04/dez) | frontend-dev | Depende da issue irmã no data-boar |
 | 8.12 | [#147](https://github.com/DataBoar/data-boar-site/issues/147): caso de uso e entrada em verticais/glossário para quem ingere dados de terceiros, em pt-BR e EN (entrou no plano por ordem do operador, 04/dez) | frontend-dev | Depende do texto canônico (DataBoar/data-boar#2443) |
-| 8.13 | [#161](https://github.com/DataBoar/data-boar-site/issues/161): zerar o pyright de `tests/test_guardrails.py` e fechar as duas brechas do D8.6-1 | dev externo | Parcial, mesclado na PR #182 (pyright zerado); faltam as duas brechas |
+| 8.13 | [#161](https://github.com/DataBoar/data-boar-site/issues/161): zerar o pyright de `tests/test_guardrails.py` e fechar as duas brechas do D8.6-1 | dev externo | Implementada no branch `epic/quality-gates-9.3-8.13`; em revisão |
 
 ## Fato registrado em 03/dez (8.2)
 
