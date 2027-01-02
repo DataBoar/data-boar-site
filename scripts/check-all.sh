@@ -74,33 +74,12 @@ sys.exit(bad)
 PY
 fi
 
+# 4) Deterministic SEO checks (issue #164), offline. The rules live in tests/test_guardrails.py
+#    (CI runs them there too); this block only gives them a name of their own in the local gate.
+run "seo (title, description, canonical, hreflang, h1, links, sitemap, robots, json-ld)" \
+  python3 -m unittest -q tests.test_guardrails.SeoChecks tests.test_guardrails.EnglishSite
 
-# 5) Deterministic SEO checks (issue #164): every page has title, meta description, canonical, hreflang (except single-URL pages)
-run "seo basics (title, description, canonical, hreflang)" python3 - <<'PY'
-import glob, sys
-bad = 0
-single_url = {"agende-demonstracao.html", "login.html", "en/agende-demonstracao.html"}
-for f in sorted(glob.glob("*.html") + glob.glob("en/*.html")):
-    if f in single_url:
-        continue
-    with open(f, encoding="utf-8") as fp:
-        s = fp.read()
-    if "<title>" not in s:
-        print(f"  {f}: sem <title>")
-        bad = 1
-    if "meta name=\"description\"" not in s and "meta name='description'" not in s:
-        print(f"  {f}: sem meta description")
-        bad = 1
-    if "rel=\"canonical\"" not in s:
-        print(f"  {f}: sem canonical")
-        bad = 1
-    if "hreflang" not in s:
-        print(f"  {f}: sem hreflang")
-        bad = 1
-sys.exit(bad)
-PY
-
-# 4) OSV dependency scan — mirrors CI job osv-scanner (#91). Pin = keen-platypus 2.6.0.
+# 5) OSV dependency scan — mirrors CI job osv-scanner (#91). Pin = keen-platypus 2.6.0.
 OSV_VER="2.6.0"
 OSV_SHA256="ca69b3d3cd08f889a49dc0a383122f71cc528b83803671df5fd874d97485b108"
 OSV_CACHE="$(pwd)/scripts/.cache"

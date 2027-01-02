@@ -7,3 +7,4 @@
 - [opencode como dev externo no site](project_opencode_dev_externo.md) — ordem do operador e o que conferir no que ele entrega
 - [Rituais do PM no site](procedure_rituais_pm.md) — sequência de uma rodada, do despacho ao fechamento
 - [Auditoria SEO e FAQ (30/dez)](project_seo_audit_faq_2026-12-30.md) — checklist x repo, 10 perguntas de FAQ propostas, issue de segurança 1.8.1 ainda sem conteúdo
+- [Persona do papel no dev externo](feedback_persona_do_papel_no_dev_externo.md) — no site é frontend-dev-senior, nunca Build
