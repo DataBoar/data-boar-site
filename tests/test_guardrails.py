@@ -1010,18 +1010,129 @@ def _sitemap_locs(xml):
 
 
 def _robots_problems(robots, locs, base):
-    """robots.txt keeps the public crawl policy: every sitemap URL open, sitemap declared."""
-    return []
+    """robots.txt keeps the public crawl policy: every sitemap URL open, sitemap declared.
+
+    A Disallow is read as a path prefix for any robot; an Allow that reopens part of it is ignored.
+    """
+    problems = []
+    if not re.search(r"(?im)^user-agent:[ \t]*\*[ \t]*$", robots):
+        problems.append("robots.txt: falta a política geral (User-agent: *)")
+    if re.findall(r"(?im)^sitemap:[ \t]*(\S+)", robots) != [f"{base}/sitemap.xml"]:
+        problems.append(f"robots.txt: falta a linha única Sitemap: {base}/sitemap.xml")
+    for n, line in enumerate(robots.splitlines(), 1):
+        rule = re.match(r"(?i)disallow:[ \t]*([^\s#*$]+)", line.strip())
+        if rule:
+            problems += [
+                f"robots.txt:{n}: bloqueia {loc}, que está no sitemap"
+                for loc in locs
+                if loc.removeprefix(base).startswith(rule.group(1))
+            ]
+    return problems
+
+
+def _page_of(loc, base):
+    """Path (relative to the repo root) of the page a sitemap URL points to."""
+    path = loc.removeprefix(base + "/")
+    return path + "index.html" if not path or path.endswith("/") else path
+
+
+def _linked_pages(pages):
+    """Pages that receive a local link from another page."""
+    linked = set()
+    for rel, txt in pages.items():
+        for link in _links(txt):
+            path = link.partition("#")[0]
+            if not path or re.match(r"^(https?:|mailto:|tel:|//)", link):
+                continue
+            target = os.path.normpath(os.path.join(os.path.dirname(rel), path)).replace("\\", "/")
+            if not os.path.splitext(target)[1]:  # a directory: "./", "../", "en/"
+                target = os.path.normpath(os.path.join(target, "index.html")).replace("\\", "/")
+            if target != rel:
+                linked.add(target)
+    return linked
+
+
+def _h1_count(rel, txt, b):
+    """Number of <h1> a reader sees, per language (a source page has the two languages in panels)."""
+    views = {"en": txt}
+    if not rel.startswith("en/"):
+        swapped = (
+            txt.replace('data-lang-panel="en"', 'data-lang-panel="_"')
+            .replace('data-lang-panel="pt-BR"', 'data-lang-panel="en"')
+            .replace('data-lang-panel="_"', 'data-lang-panel="pt-BR"')
+        )
+        # rebuild() drops the "pt-BR" panels, so the swapped text gives the PT view
+        views = {"pt-BR": b.rebuild(swapped, rel, set()), "en": b.rebuild(txt, rel, set())}
+    return {lang: [t for t, _a in _extract(view).tags].count("h1") for lang, view in views.items()}
 
 
 def _seo_problems(pages, locs, b):
     """SEO invariants of the pages listed in the sitemap (``b`` is the build-en module)."""
-    return []
+    problems = [f"sitemap.xml: URL repetida {loc}" for loc in sorted({x for x in locs if locs.count(x) > 1})]
+    linked = _linked_pages(pages)
+    seen = {}  # (language, field, text) -> first page that uses it
+    for loc in dict.fromkeys(locs):
+        rel = _page_of(loc, b.BASE)
+        if rel not in pages:
+            problems.append(f"sitemap.xml: {loc} não é página do site")
+            continue
+        doc = _extract(pages[rel])
+        metas = [
+            (line, attr.get("name", "").lower(), attr.get("content", ""))
+            for (tag, attr), line in zip(doc.tags, doc.lines, strict=True)
+            if tag == "meta"
+        ]
+        head = "".join(doc.rest).partition("</head>")[0]
+        fields = {
+            "<title>": re.findall(r"<title>(.*?)</title>", head, re.DOTALL | re.IGNORECASE),
+            "meta description": [content for _line, name, content in metas if name == "description"],
+        }
+        for field, values in fields.items():
+            if len(values) != 1 or not values[0].strip():
+                problems.append(f"{rel}: {field}: esperado um, não vazio; achei {values}")
+                continue
+            lang = "en" if rel.startswith("en/") else "pt-BR"
+            first = seen.setdefault((lang, field, values[0].strip()), rel)
+            if first != rel:
+                problems.append(f"{rel}: {field} igual ao de {first}")
+        canonical = [
+            attr.get("href") for tag, attr in doc.tags
+            if tag == "link" and attr.get("rel", "").lower() == "canonical"
+        ]
+        if canonical != [loc]:
+            problems.append(f"{rel}: canonical: esperado {loc}; achei {canonical}")
+        problems += [
+            f"{rel}:{line}: noindex em página do sitemap"
+            for line, name, content in metas
+            if name in ("robots", "googlebot") and re.search(r"\b(noindex|none)\b", content, re.IGNORECASE)
+        ]
+        problems += [
+            f"{rel}: h1 ({lang}): esperado 1, achei {count}"
+            for lang, count in _h1_count(rel, pages[rel], b).items()
+            if count != 1
+        ]
+        if rel not in linked:
+            problems.append(f"{rel}: página órfã, nenhuma outra página tem link para ela")
+    return problems
 
 
 def _ld_problems(rel, txt, base):
     """JSON-LD parses; Organization and SoftwareApplication have a name and a URL of this site."""
-    return []
+    try:
+        blocks = _ld_blocks(txt)
+    except ValueError as exc:
+        return [f"{rel}: JSON-LD inválido: {exc}"]
+    problems = []
+    for block in blocks:
+        kind = block.get("@type")
+        if block.get("@context") != "https://schema.org" or not kind:
+            problems.append(f"{rel}: JSON-LD sem @context/@type do schema.org")
+        elif kind in ("Organization", "SoftwareApplication"):
+            if not block.get("name"):
+                problems.append(f"{rel}: {kind} sem name")
+            if not str(block.get("url", "")).startswith(f"{base}/"):
+                problems.append(f"{rel}: {kind} com url fora de {base}")
+    return problems
 
 
 class SeoChecks(unittest.TestCase):
