@@ -34,6 +34,20 @@ See also the `site-chrome` skill for full details.
 2. `build-en.py`
 3. Commit
 
+## Adding a page without breaking the SEO invariants
+What is indexable is what `sitemap.xml` lists. `SeoChecks` and `EnglishSite` in `tests/test_guardrails.py` check every page listed there.
+
+1. Create the PT page at the root or in `casos/`, with its EN body in the `data-lang-panel="en"` panels.
+2. In the `<head>`, write one `<title>` and one `<meta name="description">`, not empty and not used by another page in the same language.
+3. Keep one `<h1>` per language panel.
+4. Do not write canonical or hreflang by hand: `build-en.py` does it.
+5. Add the EN `<title>`, description and JSON-LD to `partials/i18n/head.en.json`.
+6. Add one line for the PT URL to `sitemap.xml`, with `<changefreq>` and `<priority>`; `build-en.py` adds the EN entry, the alternates and the dates.
+7. Link to the new page from at least one other page, in the two language panels.
+8. Run the two scripts in the order above, then `python3 -m unittest tests.test_guardrails.SeoChecks tests.test_guardrails.EnglishSite`.
+
+A single-URL page (no EN twin, like `agende-demonstracao.html`) is listed in `EXCLUDED` of `scripts/build-en.py` and in `EnglishSite.SINGLE`. If the sitemap lists it, write its description and canonical by hand. If it must stay out of search results, like `login.html`, leave it out of the sitemap.
+
 ## Gates
 - `./scripts/install-hooks.sh`, once per clone
 - `scripts/pre-commit`, runs at every commit
