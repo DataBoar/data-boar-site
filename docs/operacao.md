@@ -28,7 +28,8 @@ Proteção do main: ruleset `main-branch-protection` ativo (conferido em 01/jan/
 
 | Assunto | Situação |
 | --- | --- |
-| "SaaS nosso" em `opensource.html` | Está no roadmap, em construção. Manter ou escrever "em construção" |
+| Issues fora do plano (#162, #163, #165, #168–#175, #179, #180) | Dizer quais entram e em que ordem |
+| Contraste de cor (P4, medição na #157) | Decidir se muda algo |
 | Regra do Cursor `execution-priority-and-pr-batching.mdc` | Commit assinado local, nunca publicado. Publicar por PR ou descartar |
 
 Registro: em 13/nov/2026 o operador mandou o PM criar a Release `wheelhouse-haiku-2026-11-04` (exceção pontual à regra de que o upload de Release é do operador) e, depois de a #101 mesclar e o `simple/` no ar ser conferido, remover a Release e a tag `wheelhouse-haiko-2026-11-04`. Decisão do operador (13/nov/2026): os wheels do Haiku ficam na Release, com o passo manual documentado, sem hospedar no Pages.

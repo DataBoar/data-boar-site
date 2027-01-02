@@ -13,7 +13,20 @@ Site público https://databoar.com.br (GitHub Pages): site comercial, `images/` 
 | 5 | Bestiais no site (Sage Remora, Faithful Ferret, Stealthy Stoat, Keen Platypus): o que faz hoje × o que vem, pt/en, só o que a doc dos repos prova | [#106](https://github.com/DataBoar/data-boar-site/issues/106), PR única | Concluído (PR #107 mesclada em 14/nov); falta só a 5.5 |
 | 6 | Site bilíngue de verdade: corpo EN nas 3 páginas, `/en/` gerado, hreflang e AI-SEO básico | [#108](https://github.com/DataBoar/data-boar-site/issues/108), PR épica única (junto com o fechamento da rodada 2) | Concluído (PR #109 mesclada pelo operador em 15/nov, 22:57 UTC); leitura do EN da `menores` não confirmada ao PM |
 | 7 | Página de comparação por categoria (scanner local × mapeamento declarativo × DPO-as-a-Service × planilha ANPD), pt/en, sem citar marca | [#110](https://github.com/DataBoar/data-boar-site/issues/110), PR própria | Plano mesclado (PR #111, 15/nov); execução (7.1 em diante) só depois da demo de 18/nov |
-| 8 | Posicionamento: title, meta description (pt/EN) e subtítulo do hero (raiz forense, compliance como configuração) | [#148](https://github.com/DataBoar/data-boar-site/issues/148), PR #150; continuação em [#151](https://github.com/DataBoar/data-boar-site/issues/151) | Em andamento (8.2) |
+| 8 | Posicionamento: title, meta description (pt/EN) e subtítulo do hero (raiz forense, compliance como configuração) | [#148](https://github.com/DataBoar/data-boar-site/issues/148), PR #150; continuação em [#151](https://github.com/DataBoar/data-boar-site/issues/151) | Em andamento: 8.1, 8.2, 8.4 e 8.6–8.10 concluídas (PRs #150, #152, #160); abertas 8.3, 8.5, 8.11–8.13 |
+| 9 | Fila de 2026-12/2027-01: object storage no `solucao.html`, README e checagens de SEO | PR [#182](https://github.com/DataBoar/data-boar-site/pull/182) | Em revisão |
+
+Fora dos entregáveis, já no `main`: `llms.txt` (PR #167, 25/dez), SEO/FAQ (PR #176) e versão atual v1.8.1 no `solucao.html` (PR #178).
+
+## Tarefas do entregável 9
+
+| ID | Tarefa | Dono | Status |
+| --- | --- | --- | --- |
+| 9.1 | [#166](https://github.com/DataBoar/data-boar-site/issues/166): object storage e provas publicadas em `solucao.html` (pt e EN). MinIO entra como provado só depois do merge da data-boar#2730 | dev externo | Em revisão (PR #182) |
+| 9.2 | [#181](https://github.com/DataBoar/data-boar-site/issues/181): `README.md` e `README.pt_BR.md` | dev externo | Em revisão (PR #182) |
+| 9.3 | [#164](https://github.com/DataBoar/data-boar-site/issues/164): checagens determinísticas de SEO no `check-all` | dev externo | Parcial na PR #182 (title, description, canonical e hreflang na raiz e em `en/`); faltam inventário, `casos/`, testes negativos e documentação |
+
+Issues abertas **fora do plano** (entram só por decisão do operador): #162, #163, #165, #168–#175, #179 e #180.
 
 ## Tarefas do entregável 2
 
