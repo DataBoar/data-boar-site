@@ -113,7 +113,7 @@
       <div class="step-item">
         <div class="step-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v4M15 2v4"/><path d="M6 8h12l-1 5a5 5 0 01-10 0L6 8z"/><path d="M12 17v5"/></svg></div>
         <h3>1. Connect</h3>
-        <p>Integrate your data sources in minutes — databases, files, S3-compatible object storage (Amazon S3, MinIO, Cloudflare R2, SeaweedFS), cloud, enterprise systems, and more.</p>
+        <p>Integrate your data sources in minutes — databases, files, S3-compatible object storage (Amazon S3, MinIO, Cloudflare R2, SeaweedFS, JuiceFS) and Azure Blob Storage, cloud, enterprise systems, and more.</p>
       </div>
       <div class="step-item">
         <div class="step-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
@@ -135,6 +135,7 @@
       <p>An HR spreadsheet or a patient register often holds more than CPF, CNPJ, email, and phone. DataBoar also flags signs of sensitive categories such as health, religion, political opinion, and biometrics, using ML over a list of terms that ships with the engine and that you extend in your configuration. DL is optional and needs the extra plus your own terms. There is an <a href="https://github.com/DataBoar/data-boar/blob/main/docs/sensitivity_terms_sensitive_categories.example.yaml" rel="noopener noreferrer" target="_blank">example file</a> in the public repository. Whatever shows up is a sign, not legal advice, and needs a person to verify it. The alphanumeric CNPJ, in turn, is an option you switch on, and for now it looks at the format only: check digits are left out.</p>
       <p style="margin-top:1rem">The scan reaches databases and file systems, as well as APIs, network shares, Power BI, and Dataverse. Some corporate connectors, among them Power BI, Dataverse, on-premises SharePoint, WebDAV, and SMB/NFS, are commercial features, unlocked by license. With compressed-file scanning on, it also reads inside zip, tar, and gz. For 7z, install the extra.</p>
       <p style="margin-top:1rem">On the immediate roadmap, still in demo/beta, outside the v1.8.1 release, and with no date: delegated-mode reading of OneDrive through Microsoft Graph, already running in our demo; app-only access to SharePoint Online and organizational OneDrive, in development and so far tested only against a simulated Graph; and PostgreSQL-family variants under validation.</p>
+      <p style="margin-top:1rem"><strong>Object storage — what was proven:</strong> Amazon S3 (real service, 2026-11-25), Azure Blob Storage with container SAS (real service, 2026-11-25), SeaweedFS 4.54 (Podman, TLS, 2026-11-20), MinIO and Garage (local proof 2027-01-01, HTTP and HTTPS). JuiceFS ce-v1.4.2 (S3 gateway, Podman, plaintext HTTP on loopback, 2026-12-12) also read with synthetic CSV. Cloudflare R2: API-compatible by design, not tested against the real service. The connector is on <code>main</code> and not in v1.8.0; the text follows the same release criterion.</p>
     </div>
   </div>
 </section>
@@ -246,7 +247,7 @@
 </div>
 
 <!-- page-updated:begin -->
-<div class="wrap page-updated">Last updated <time datetime="2026-12-31">December 31, 2026</time></div>
+<div class="wrap page-updated">Last updated <time datetime="2027-01-01">January 1, 2027</time></div>
 <!-- page-updated:end -->
 </main>
 

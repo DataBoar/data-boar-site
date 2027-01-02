@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using this metadata."
+title: "Data Boar website"
+type: software
+authors:
+  - family-names: "Leitão"
+    given-names: "Fabio Tavares"
+    alias: "FabioLeitao"
+    orcid: "https://orcid.org/0009-0008-4071-5015"
+    website: "https://fabioleitao.com"
+url: "https://databoar.com.br"
+repository-code: "https://github.com/DataBoar/data-boar-site"
+license: Apache-2.0

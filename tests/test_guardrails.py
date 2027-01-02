@@ -109,6 +109,7 @@ class AntiRegression(unittest.TestCase):
         ver = re.search(r'^OSV_VER="([^"]+)"', src, flags=re.MULTILINE)
         sha = re.search(r'^OSV_SHA256="([^"]+)"', src, flags=re.MULTILINE)
         self.assertTrue(ver and sha)
+        assert ver is not None and sha is not None
         start = src.index("ensure_osv_scanner() {")
         end = src.index('\nif [ "$SKIP_OSV"', start)
         fn = src[start:end]
@@ -252,6 +253,7 @@ class AntiRegression(unittest.TestCase):
         self.assertIn("index.html", pages)
         m = footer_re.search(pages["index.html"])
         self.assertIsNotNone(m, "index.html: sem <footer>")
+        assert m is not None
         canon = self._normalize_chrome("index.html", m.group(0))
         self.assertIn("docs/MAP.pt_BR.md", canon, "Documentação pt-BR deve apontar para MAP.pt_BR.md")
         self.assertIn("docs/MAP.md", canon, "Docs en deve apontar para MAP.md")
@@ -265,6 +267,7 @@ class AntiRegression(unittest.TestCase):
                 continue
             fm = footer_re.search(html)
             self.assertIsNotNone(fm, f"{rel}: sem <footer>")
+            assert fm is not None
             got = self._normalize_chrome(rel, fm.group(0))
             self.assertEqual(
                 got,
@@ -282,6 +285,7 @@ class AntiRegression(unittest.TestCase):
         self.assertIn("index.html", pages)
         m = nav_re.search(pages["index.html"])
         self.assertIsNotNone(m, "index.html: sem #site-nav")
+        assert m is not None
         canon = self._normalize_chrome("index.html", m.group(0))
         self.assertNotIn("verticais.html", canon, "Verticais fica no footer Recursos, não no #site-nav")
         self.assertIn("faq.html", canon)
@@ -290,6 +294,7 @@ class AntiRegression(unittest.TestCase):
         for rel, html in sorted(pages.items()):
             nm = nav_re.search(html)
             self.assertIsNotNone(nm, f"{rel}: sem #site-nav")
+            assert nm is not None
             got = self._normalize_chrome(rel, nm.group(0))
             self.assertEqual(
                 got,
@@ -314,6 +319,7 @@ class AntiRegression(unittest.TestCase):
                     break
             if start is None:
                 return None
+            assert pos is not None
             depth = 1
             token_re = re.compile(r"</?div\b[^>]*>", re.IGNORECASE)
             for tm in token_re.finditer(html, pos):
@@ -326,14 +332,16 @@ class AntiRegression(unittest.TestCase):
                     depth += 1
             return None
 
-        ann_canon = self._normalize_chrome(
-            "index.html", class_block(pages["index.html"], "announce")
-        )
-        cta_canon = self._normalize_chrome(
-            "index.html", class_block(pages["index.html"], "nav-cta")
-        )
+        ann_block = class_block(pages["index.html"], "announce")
+        cta_block = class_block(pages["index.html"], "nav-cta")
+        assert ann_block is not None
+        assert cta_block is not None
+        ann_canon = self._normalize_chrome("index.html", ann_block)
+        cta_canon = self._normalize_chrome("index.html", cta_block)
         self.assertIsNotNone(ann_canon)
+        assert ann_canon is not None
         self.assertIsNotNone(cta_canon)
+        assert cta_canon is not None
         self.assertIn("mini-btn", ann_canon)
         self.assertNotIn("mini-btn", cta_canon)
         self.assertIn("lang-switch", cta_canon)
@@ -342,7 +350,9 @@ class AntiRegression(unittest.TestCase):
             ann = class_block(html, "announce")
             cta = class_block(html, "nav-cta")
             self.assertIsNotNone(ann, f"{rel}: sem .announce")
+            assert ann is not None
             self.assertIsNotNone(cta, f"{rel}: sem .nav-cta")
+            assert cta is not None
             self.assertEqual(
                 self._normalize_chrome(rel, ann),
                 ann_canon,
@@ -357,6 +367,7 @@ class AntiRegression(unittest.TestCase):
                 r"<header\b.*?>(.*?)</header>", html, re.DOTALL | re.IGNORECASE
             )
             self.assertIsNotNone(header, f"{rel}: sem <header>")
+            assert header is not None
             self.assertNotIn(
                 "mini-btn",
                 header.group(1),
@@ -542,6 +553,7 @@ class BestiaryCopy(unittest.TestCase):
                 rf'<section class="diff-section" id="{sid}">(.*?)</section>', txt, re.DOTALL
             )
             self.assertIsNotNone(m, f"opensource.html: section #{sid} missing")
+            assert m is not None
             out.append((sid, m.group(1)))
         return out
 
@@ -707,7 +719,9 @@ def _build_en():
     spec = importlib.util.spec_from_file_location(
         "build_en", os.path.join(ROOT, "scripts", "build-en.py")
     )
+    assert spec is not None
     mod = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
     spec.loader.exec_module(mod)
     return mod
 
@@ -776,7 +790,7 @@ def _links(txt):
 def _ld_blocks(txt):
     import json
 
-    return [json.loads(body) for _t, kind, body in _extract(txt).scripts if kind == "application/ld+json"]
+    return [json.loads(body) for _t, kind, body in _extract(txt).scripts if kind == "application/ld+json" and body is not None]
 
 
 def _blank_without_noopener(txt):
@@ -882,9 +896,13 @@ class EnglishSite(unittest.TestCase):
         root = ET.parse(os.path.join(ROOT, "sitemap.xml")).getroot()
         entries = {}
         for u in root.findall("s:url", ns):
-            loc = u.find("s:loc", ns).text
+            loc_elem = u.find("s:loc", ns)
+            lastmod_elem = u.find("s:lastmod", ns)
+            assert loc_elem is not None and loc_elem.text is not None
+            assert lastmod_elem is not None
+            loc = loc_elem.text
             entries[loc] = (
-                u.find("s:lastmod", ns).text,
+                lastmod_elem.text,
                 {a.get("hreflang"): a.get("href") for a in u.findall("x:link", ns)},
             )
         for rel in self.PAIRS:
@@ -893,13 +911,15 @@ class EnglishSite(unittest.TestCase):
                 "en": self.b.url(rel, "en"),
                 "x-default": self.b.url(rel, "pt"),
             }
-            day = re.search(r'<time datetime="([^"]+)"', self.pt.get(rel, "")) if rel != "index.html" else None
+            day = re.search(r'<time datetime="([^"]+)"', self.pt.get(rel, "") if rel != "index.html" else "")
             for lang in ("pt", "en"):
                 loc = self.b.url(rel, lang)
                 self.assertIn(loc, entries, f"sitemap sem {loc}")
                 self.assertEqual(entries[loc][1], want, f"sitemap: alternates de {loc}")
                 if day:
-                    self.assertEqual(entries[loc][0], day.group(1), f"sitemap: lastmod de {loc}")
+                    lastmod = entries[loc][0]
+                    assert lastmod is not None
+                    self.assertEqual(lastmod, day.group(1), f"sitemap: lastmod de {loc}")
         locs = set(entries)
         self.assertNotIn(f"{self.b.BASE}/login.html", locs)
         self.assertNotIn(f"{self.b.BASE}/en/agende-demonstracao.html", locs)
