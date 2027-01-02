@@ -1168,26 +1168,52 @@ class CategoryComparison(unittest.TestCase):
             )
 
 
+def _frontmatter(txt):
+    """Top-level fields of a SKILL.md frontmatter: ({key: [value, indented lines...]}, problem).
+
+    Strict on purpose (stdlib only, no YAML): between the two exact ``---`` lines there are only
+    ``key: value`` lines and indented lines. Anything else, a blank line included, means the
+    closing line is missing and the body is being read as frontmatter.
+    """
+    lines = txt.splitlines()
+    if not lines or lines[0].rstrip() != "---":
+        return {}, "frontmatter '---' inicial ausente"
+    fields = {}
+    key = None
+    for n, line in enumerate(lines[1:], 2):
+        if line.rstrip() == "---":
+            return fields, None
+        field = re.match(r"([A-Za-z_][\w-]*):(?:[ \t]+(.*))?$", line)
+        if field:
+            key = field.group(1)
+            fields[key] = [(field.group(2) or "").strip()]
+        elif key and line[:1] in (" ", "\t"):
+            fields[key].append(line.strip())
+        else:
+            return {}, f"linha {n} não é do frontmatter; falta a linha de fechamento '---'?"
+    return {}, "frontmatter não tem linha de fechamento '---'"
+
+
 def _skill_problems(entry, txt):
     """Problems of a SKILL.md frontmatter (D8.6-1, D8.13); [] when it is valid."""
-    if not txt.startswith("---"):
-        return [f"skill {entry}: frontmatter '---' inicial ausente"]
-    frontmatter_end = txt.find("\n---", 3)
-    if frontmatter_end == -1:
-        return [f"skill {entry}: frontmatter não tem linha de fechamento '---'"]
-    fm = txt[:frontmatter_end]
-    problems = []
-    m_name = re.search(r"(?m)^name:[ \t]*(.+)$", fm)
-    if m_name is None:
-        problems.append(f"skill {entry}: campo 'name' ausente no frontmatter")
-    else:
-        name_val = m_name.group(1).strip().strip('"').strip("'")
-        if name_val != entry:
-            problems.append(f"skill {entry}: name={name_val!r} != dir name")
-    m_desc = re.search(r"(?m)^description:[ \t]*(.+)$", fm)
-    if m_desc is None:
-        problems.append(f"skill {entry}: campo 'description' ausente no frontmatter")
-    elif not m_desc.group(1).strip().strip('"').strip("'"):
+    fields, problem = _frontmatter(txt)
+    if problem:
+        return [f"skill {entry}: {problem}"]
+    problems = [
+        f"skill {entry}: campo {key!r} ausente no frontmatter"
+        for key in ("name", "description")
+        if key not in fields
+    ]
+    if problems:
+        return problems
+    name_val = fields["name"][0].strip('"').strip("'")
+    if name_val != entry:
+        problems.append(f"skill {entry}: name={name_val!r} != dir name")
+    first, *rest = fields["description"]
+    # a block scalar (> or |, with its indicators) has its text on the indented lines
+    block = re.fullmatch(r"[>|][-+1-9]{0,2}(\s+#.*)?", first)
+    desc_val = " ".join(rest) if block else first.strip('"').strip("'")
+    if not desc_val.strip():
         problems.append(f"skill {entry}: description vazia")
     return problems
 
