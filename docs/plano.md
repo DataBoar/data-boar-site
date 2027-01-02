@@ -14,7 +14,7 @@ Site público https://databoar.com.br (GitHub Pages): site comercial, `images/` 
 | 6 | Site bilíngue de verdade: corpo EN nas 3 páginas, `/en/` gerado, hreflang e AI-SEO básico | [#108](https://github.com/DataBoar/data-boar-site/issues/108), PR épica única (junto com o fechamento da rodada 2) | Concluído (PR #109 mesclada pelo operador em 15/nov, 22:57 UTC); leitura do EN da `menores` não confirmada ao PM |
 | 7 | Página de comparação por categoria (scanner local × mapeamento declarativo × DPO-as-a-Service × planilha ANPD), pt/en, sem citar marca | [#110](https://github.com/DataBoar/data-boar-site/issues/110), PR própria | Plano mesclado (PR #111, 15/nov); execução (7.1 em diante) só depois da demo de 18/nov |
 | 8 | Posicionamento: title, meta description (pt/EN) e subtítulo do hero (raiz forense, compliance como configuração) | [#148](https://github.com/DataBoar/data-boar-site/issues/148), PR #150; continuação em [#151](https://github.com/DataBoar/data-boar-site/issues/151) | Em andamento: 8.1, 8.2, 8.4 e 8.6–8.10 concluídas (PRs #150, #152, #160); abertas 8.3, 8.5, 8.11–8.13 |
-| 9 | Fila de 2026-12/2027-01: object storage no `solucao.html`, README e checagens de SEO | PR [#182](https://github.com/DataBoar/data-boar-site/pull/182) | Em revisão |
+| 9 | Fila de 2026-12/2027-01: object storage no `solucao.html`, README e checagens de SEO | PR [#182](https://github.com/DataBoar/data-boar-site/pull/182) | Parcial: 9.1 e 9.2 mescladas; 9.3 aberta |
 
 Fora dos entregáveis, já no `main`: `llms.txt` (PR #167, 25/dez), SEO/FAQ (PR #176) e versão atual v1.8.1 no `solucao.html` (PR #178).
 
@@ -22,9 +22,9 @@ Fora dos entregáveis, já no `main`: `llms.txt` (PR #167, 25/dez), SEO/FAQ (PR 
 
 | ID | Tarefa | Dono | Status |
 | --- | --- | --- | --- |
-| 9.1 | [#166](https://github.com/DataBoar/data-boar-site/issues/166): object storage e provas publicadas em `solucao.html` (pt e EN). MinIO entra como provado só depois do merge da data-boar#2730 | dev externo | Em revisão (PR #182) |
-| 9.2 | [#181](https://github.com/DataBoar/data-boar-site/issues/181): `README.md` e `README.pt_BR.md` | dev externo | Em revisão (PR #182) |
-| 9.3 | [#164](https://github.com/DataBoar/data-boar-site/issues/164): checagens determinísticas de SEO no `check-all` | dev externo | Parcial na PR #182 (title, description, canonical e hreflang na raiz e em `en/`); faltam inventário, `casos/`, testes negativos e documentação |
+| 9.1 | [#166](https://github.com/DataBoar/data-boar-site/issues/166): object storage e provas publicadas em `solucao.html` (pt e EN). MinIO entra como provado só depois do merge da data-boar#2730 | dev externo | Feito (PR #182) |
+| 9.2 | [#181](https://github.com/DataBoar/data-boar-site/issues/181): `README.md` e `README.pt_BR.md` | dev externo | Feito (PR #182) |
+| 9.3 | [#164](https://github.com/DataBoar/data-boar-site/issues/164): checagens determinísticas de SEO no `check-all` | dev externo | Parcial, mesclado na PR #182 (title, description, canonical e hreflang na raiz e em `en/`); faltam inventário, `casos/`, testes negativos e documentação |
 
 Issues abertas **fora do plano** (entram só por decisão do operador): #162, #163, #165, #168–#175, #179 e #180.
 
@@ -104,7 +104,7 @@ Ordem do operador (15/nov): escopo por categoria, **sem citar marca**; vale o `.
 | 8.2 | [#151](https://github.com/DataBoar/data-boar-site/issues/151): abrangência além de LGPD/PII como texto no corpo das páginas (SEO), sem mudar design (inclui home e rodapé, só texto) | frontend-dev | Concluído (PR #152, 326f414) |
 | 8.3 | [#153](https://github.com/DataBoar/data-boar-site/issues/153): divulgar como recurso o Microsoft Graph e a família PostgreSQL quando saírem em release (adiada) | frontend-dev | Aguarda release do produto |
 | 8.4 | [#154](https://github.com/DataBoar/data-boar-site/issues/154): link no site (pt-BR e EN) para a página de apresentação | frontend-dev | Concluído (PR #152, 326f414) |
-| 8.5 | [#155](https://github.com/DataBoar/data-boar-site/issues/155): autoria no site (AUTHORS, CITATION.cff, Author) e licença seguindo a do data-boar (P1; P6 respondida: nome, logos e mascote reservados); só o operador em AUTHORS | frontend-dev | Parcial na PR #182 (AUTHORS e CITATION.cff); faltam a seção Author e a licença, que seguem a data-boar#2457 (aberta) |
+| 8.5 | [#155](https://github.com/DataBoar/data-boar-site/issues/155): autoria no site (AUTHORS, CITATION.cff, Author) e licença seguindo a do data-boar (P1; P6 respondida: nome, logos e mascote reservados); só o operador em AUTHORS | frontend-dev | Parcial, mesclado na PR #182 (AUTHORS e CITATION.cff); faltam a seção Author e a licença, que seguem a data-boar#2457 (aberta) |
 | 8.6 | [#149](https://github.com/DataBoar/data-boar-site/issues/149): alinhar .agents/skills e criar operar-site | frontend-dev | Concluído (PR #160) |
 | 8.7 | [#156](https://github.com/DataBoar/data-boar-site/issues/156): SaaS próprio descrito como em construção em opensource.html (P5) | frontend-dev | Concluído (PR #160) |
 | 8.8 | [#157](https://github.com/DataBoar/data-boar-site/issues/157): medir o contraste de cor e levar a lista concreta ao operador (P4); sem mudança no site | qa | Concluído (medição na issue); decisão P4 com o operador |
@@ -112,7 +112,7 @@ Ordem do operador (15/nov): escopo por categoria, **sem citar marca**; vale o `.
 | 8.10 | [#159](https://github.com/DataBoar/data-boar-site/issues/159): follow-up da #152 (7z no FAQ, plano e custos) | frontend-dev | Concluído (PR #160) |
 | 8.11 | [#146](https://github.com/DataBoar/data-boar-site/issues/146): ganho do pré-filtro Rust isolado como "de 4,69× a 13×" nas regras de claim (entrou no plano por ordem do operador, 04/dez) | frontend-dev | Depende da issue irmã no data-boar |
 | 8.12 | [#147](https://github.com/DataBoar/data-boar-site/issues/147): caso de uso e entrada em verticais/glossário para quem ingere dados de terceiros, em pt-BR e EN (entrou no plano por ordem do operador, 04/dez) | frontend-dev | Depende do texto canônico (DataBoar/data-boar#2443) |
-| 8.13 | [#161](https://github.com/DataBoar/data-boar-site/issues/161): zerar o pyright de `tests/test_guardrails.py` e fechar as duas brechas do D8.6-1 | dev externo | Parcial na PR #182 (pyright zerado); faltam as duas brechas |
+| 8.13 | [#161](https://github.com/DataBoar/data-boar-site/issues/161): zerar o pyright de `tests/test_guardrails.py` e fechar as duas brechas do D8.6-1 | dev externo | Parcial, mesclado na PR #182 (pyright zerado); faltam as duas brechas |
 
 ## Fato registrado em 03/dez (8.2)
 
